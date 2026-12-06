@@ -1,0 +1,21 @@
+from figlib import plot, save
+import numpy as np
+
+fig, ax = plot(5.0, 3.8)
+t = np.linspace(0, 1, 50)
+ax.fill_between(t, 0, t, color="0.85")
+ax.plot([0, 1.25], [0, 1.25], color="black", lw=2)
+ax.plot([1, 1], [0, 1], color="black", lw=1, ls="--")
+ax.text(0.66, 0.28, "面積 $=\\dfrac{1}{2}at^2$\n$=\\dfrac{d}{2}$", ha="center", va="center", fontsize=13)
+ax.text(0.95, 1.18, "傾き $a=\\dfrac{qE}{m}$", ha="right", va="center", fontsize=13)
+ax.set_xticks([1])
+ax.set_xticklabels(["$t$"], fontsize=13)
+ax.set_yticks([1])
+ax.set_yticklabels(["$at$"], fontsize=13)
+ax.set_xlabel("時間", fontsize=12)
+ax.set_ylabel("速さ $v$", fontsize=12)
+ax.set_xlim(0, 1.35)
+ax.set_ylim(0, 1.4)
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
+save(fig)

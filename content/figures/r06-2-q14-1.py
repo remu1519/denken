@@ -1,0 +1,15 @@
+from figlib import plot, save
+
+fig, ax = plot(5.2, 3.4)
+ax.fill_between([0, 2], [0, 0], [1, 1], color="0.85")
+ax.plot([0, 2, 2], [1, 1, 0], color="black", lw=2)
+ax.text(1.0, 0.5, "面積 = 電圧 × 時間\n= 磁束の変化 [V·s] = [Wb]", ha="center", va="center", fontsize=13)
+ax.set_xlim(0, 2.6)
+ax.set_ylim(0, 1.3)
+ax.set_xticks([0, 2])
+ax.set_xticklabels(["0", "$t$ [s]"])
+ax.set_yticks([0, 1])
+ax.set_yticklabels(["0", "$e$ [V]"])
+ax.set_xlabel("時間")
+ax.set_ylabel("誘導起電力")
+save(fig)

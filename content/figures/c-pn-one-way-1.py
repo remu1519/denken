@@ -1,0 +1,21 @@
+from figlib import plot, save
+import numpy as np
+
+fig, ax = plot(5.0, 3.4)
+v = np.linspace(-3, 0.75, 300)
+i = 0.02 * (np.exp(v / 0.12) - 1)
+i = np.clip(i, -0.3, 5)
+ax.plot(v, i, color="black", lw=2)
+ax.axhline(0, color="black", lw=0.8)
+ax.axvline(0, color="black", lw=0.8)
+ax.text(0.85, 2.6, "順方向\n電流が\n急に増える", fontsize=11, va="top")
+ax.text(-2.9, 0.5, "逆方向\nほとんど流れない", fontsize=11)
+ax.set_xlim(-3.1, 1.9)
+ax.set_ylim(-0.6, 4.6)
+ax.set_xticks([])
+ax.set_yticks([])
+ax.set_xlabel("p 側にかける電圧 →")
+ax.set_ylabel("電流 →")
+ax.spines["left"].set_visible(False)
+ax.spines["bottom"].set_visible(False)
+save(fig)

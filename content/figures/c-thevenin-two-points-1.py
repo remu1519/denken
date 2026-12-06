@@ -1,0 +1,16 @@
+from figlib import plot, save
+
+fig, ax = plot(5.0, 3.4)
+ax.plot([0, 0.444], [10, 0], color="black", lw=2)
+ax.plot([0.2667], [4], "o", color="black")
+ax.plot([0], [10], "o", color="black")
+ax.plot([0.444], [0], "o", color="black", markerfacecolor="white")
+ax.text(0.015, 10.2, "開放 10 V, 0 A", fontsize=12, va="bottom")
+ax.text(0.28, 4.4, "15 Ω をつなぐ\n4 V, 0.267 A", fontsize=12, va="bottom")
+ax.text(0.46, 0.5, "短絡\n0 V, 0.444 A", fontsize=12, ha="left", va="bottom")
+ax.text(0.09, 3.2, "傾き $-R_0$", fontsize=12)
+ax.set_xlim(0, 0.62)
+ax.set_ylim(0, 12.5)
+ax.set_xlabel("端子から取り出す電流 [A]")
+ax.set_ylabel("端子電圧 [V]")
+save(fig)

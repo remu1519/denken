@@ -1,0 +1,27 @@
+from figlib import circuit, save
+import schemdraw.elements as elm
+
+with circuit() as d:
+    d += (bat := elm.BatteryCell().up().label("100 V", loc="bottom").reverse())
+    d += elm.Line().up().length(d.unit * 0.4)
+    d += elm.Dot().label("100 V", loc="left")
+    d.push()
+    d += elm.Line().up().length(d.unit * 0.5)
+    d += elm.Resistor().right().length(d.unit * 3).label("60 Ω  1 A")
+    d += elm.Line().down().length(d.unit * 0.5)
+    d.pop()
+    d += elm.Resistor().right().label("20 Ω")
+    d += elm.Dot().label("A  80 V", loc="bottom")
+    d += elm.Resistor().right().label("20 Ω")
+    d += elm.Dot().label("B  60 V", loc="bottom")
+    d += elm.Resistor().right().label("20 Ω")
+    d += elm.Dot().label("40 V", loc="right")
+    d += elm.Line().down().toy(bat.start)
+    d += elm.Resistor().left().label("10 Ω", loc="bottom")
+    d += elm.Dot().label("C  20 V", loc="top")
+    d += elm.Resistor().left().label("6 Ω", loc="bottom")
+    d += elm.Dot().label("D  8 V", loc="top")
+    d += elm.Resistor().left().label("4 Ω", loc="bottom")
+    d += elm.Line().left().tox(bat.start)
+    d += elm.Dot().at(bat.start).label("0 V", loc="left")
+save(d)

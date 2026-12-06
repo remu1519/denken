@@ -2,7 +2,7 @@
 id: c-parallel-reciprocal
 title: 並列の抵抗は逆数で足すわけ
 field: 直流回路
-related: [r08-1-q07, r08-1-q13]
+related: [r08-1-q07, r08-1-q13, r06-2-q07, r07-1-q07]
 ---
 直列の抵抗はそのまま足すのに、並列になると急に $\frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2}$ と逆数で足す。なぜ並列だけ逆数なのか。
 ---

@@ -1,0 +1,21 @@
+from figlib import plot, save
+import numpy as np
+
+fig, ax = plot(5.2, 3.6)
+t = np.linspace(0, 4, 300)
+ax.plot(t, np.exp(-t), color="black", lw=2, label="時定数 $\\tau = CR$")
+ax.plot(t, np.exp(-t / 2), color="black", lw=1.6, ls="--", label="$R$ を2倍")
+ax.plot([1, 1], [0, 0.368], color="black", lw=0.8, ls=":")
+ax.plot([0, 1], [0.368, 0.368], color="black", lw=0.8, ls=":")
+ax.plot(1, 0.368, "o", color="black", ms=5)
+ax.text(1.08, 0.40, "0.368", fontsize=12)
+ax.set_xlim(0, 4)
+ax.set_ylim(0, 1.08)
+ax.set_xticks([0, 1, 2, 3, 4])
+ax.set_xticklabels(["0", "$\\tau$", "$2\\tau$", "$3\\tau$", "$4\\tau$"])
+ax.set_yticks([0, 1])
+ax.set_yticklabels(["0", "$E$"])
+ax.set_xlabel("時間 $t$")
+ax.set_ylabel("$v_C$")
+ax.legend(loc="upper right", frameon=False, fontsize=13)
+save(fig)
