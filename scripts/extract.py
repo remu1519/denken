@@ -136,8 +136,34 @@ def find_heads(doc: pymupdf.Document) -> list[Head]:
     return heads
 
 
+SECTION_RE = re.compile(r"^[AB]問題")
+
+
+def section_marks(doc: pymupdf.Document) -> list[list[float]]:
+    """ページごとの「A問題」「B問題」の区分見出しの上端。問題の範囲はここで切る。"""
+    marks: list[list[float]] = []
+    for page in doc:
+        ys = []
+        for block in page.get_text("dict")["blocks"]:
+            for line in block.get("lines", []):
+                text = nfkc("".join(s["text"] for s in line["spans"])).strip()
+                if SECTION_RE.match(text):
+                    ys.append(line["bbox"][1])
+        marks.append(ys)
+    return marks
+
+
+def clamp(parts: list[Part], marks: list[list[float]]) -> list[Part]:
+    out = []
+    for p in parts:
+        y1 = min([p.y1] + [m - PAD for m in marks[p.page] if p.y0 + PAD * 2 < m < p.y1])
+        out.append(Part(p.page, p.y0, y1))
+    return out
+
+
 def split_regions(doc: pymupdf.Document, heads: list[Head]) -> dict[int, list[Part]]:
     bounds = [content_bounds(p) for p in doc]
+    marks = section_marks(doc)
     regions: dict[int, list[Part]] = {}
     for i, h in enumerate(heads):
         parts: list[Part] = []
@@ -153,10 +179,11 @@ def split_regions(doc: pymupdf.Document, heads: list[Head]) -> dict[int, list[Pa
                     if bottom > top:
                         parts.append(Part(p, top - PAD, bottom + PAD))
                 top = bounds[nxt.page][0]
-                if nxt.y - PAD - top > 20:
-                    clip = pymupdf.Rect(0, top, doc[nxt.page].rect.width, nxt.y - PAD)
+                end = min([nxt.y] + [m for m in marks[nxt.page] if m >= top - PAD]) - PAD
+                if end - top > 20:
+                    clip = pymupdf.Rect(0, top, doc[nxt.page].rect.width, end)
                     if CONT_RE.search(nfkc(doc[nxt.page].get_text("text", clip=clip))):
-                        parts.append(Part(nxt.page, top - PAD, nxt.y - PAD))
+                        parts.append(Part(nxt.page, top - PAD, end))
         else:
             # 最後の問題は、続きに見えるページ (選択肢や小問を含む) がある限り後ろへつなげる
             parts.append(Part(h.page, start_y, bounds[h.page][1] + PAD))
@@ -165,7 +192,7 @@ def split_regions(doc: pymupdf.Document, heads: list[Head]) -> dict[int, list[Pa
                 if bottom <= top or not CONT_RE.search(nfkc(doc[p].get_text("text"))):
                     break
                 parts.append(Part(p, top - PAD, bottom + PAD))
-        regions[h.number] = parts
+        regions[h.number] = clamp(parts, marks)
     return regions
 
 
@@ -245,44 +272,51 @@ def parse_answers(path: Path) -> dict[int, object]:
     return a if len(a) >= len(b) else b
 
 
-GRID_Q_RE = re.compile(r"^問(\d{1,2})(?:\(([ab])\))?$")
+GRID_Q_RE = re.compile(r"^(?:問(\d{1,2}))?(?:\(([ab])\))?$")
 
 
 def _parse_grid(doc: pymupdf.Document) -> dict[int, object]:
-    """「問 / 解答 / 配点」の見出しが科目ごとに横へ並ぶ表から、一番左の科目 (理論) の列だけを読む。
+    """科目ごとの列が横に並ぶ表から、一番左の科目 (理論) の列だけを位置で読む。
 
-    現行の解答 PDF は1枚に理論・電力・機械・法規の4科目が並ぶ。見出しの「解答」の位置で列を決め、
-    同じ行の高さにある数字をその問の正答とする。
+    「問N」の語のうち一番左に並ぶものを理論の列とし、同じ行で右隣にある 1〜5 の数字を正答とする。
+    (b) の行は直前の (a) の問番号に属するものとして読む。旧形式の「(b)」だけの行や、
+    令和6年度下期のように (b) の問番号が誤植されている表もこれで読める。
     """
     result: dict[int, object] = {}
     for page in doc:
         words = [(w[0], w[1], w[2], w[3], nfkc(w[4]).replace(" ", "")) for w in page.get_text("words")]
-        q_heads = sorted(w[0] for w in words if w[4] == "問")
-        a_heads = sorted(w for w in words if w[4] == "解答")
-        if not q_heads or not a_heads:
+        q_words = [w for w in words if GRID_Q_RE.match(w[4]) and w[4]]
+        lead = [w for w in q_words if w[4].startswith("問")]
+        if len(lead) < 5:
             continue
-        x_min = q_heads[0] - 20
-        x_max = q_heads[1] - 20 if len(q_heads) > 1 else page.rect.width
-        a_cx = (a_heads[0][0] + a_heads[0][2]) / 2
-        for x0, y0, x1, y1, t in words:
+        x_left = min(w[0] for w in lead)
+        col = sorted((w for w in q_words if w[0] < x_left + 50), key=lambda w: w[1])
+        last_a: int | None = None
+        for x0, y0, x1, y1, t in col:
             m = GRID_Q_RE.match(t)
-            if not m or not (x_min <= x0 < x_max):
-                continue
             yc = (y0 + y1) / 2
-            cands = [
-                w for w in words
-                if re.fullmatch(r"[1-5]", w[4]) and abs((w[1] + w[3]) / 2 - yc) < 4 and abs((w[0] + w[2]) / 2 - a_cx) < 15
-            ]
+            cands = sorted(
+                (w for w in words
+                 if re.fullmatch(r"[1-5]", w[4]) and abs((w[1] + w[3]) / 2 - yc) < 4 and x1 <= w[0] < x1 + 70),
+                key=lambda w: w[0],
+            )
             if not cands:
                 continue
             ans = int(cands[0][4])
-            n, sub = int(m.group(1)), m.group(2)
+            num = int(m.group(1)) if m.group(1) else None
+            sub = m.group(2)
+            if sub == "b" and last_a is not None:
+                num = last_a
+            if num is None:
+                continue
             if sub:
-                d = result.setdefault(n, {})
+                d = result.setdefault(num, {})
                 if isinstance(d, dict):
                     d[sub] = ans
+                last_a = num if sub == "a" else None
             else:
-                result.setdefault(n, ans)
+                result.setdefault(num, ans)
+                last_a = None
     return result
 
 
