@@ -318,3 +318,8 @@ document.addEventListener('click', (ev) => {
 
 rebuild();
 route();
+
+// オフラインで読めるようにする。開発サーバーでは古いキャッシュが紛らわしいので登録しない
+if ('serviceWorker' in navigator && !import.meta.env.DEV) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
