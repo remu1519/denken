@@ -1,15 +1,18 @@
 // フィードの描画と、既読・お気に入り・絞り込み・詳細表示。
 // データはビルド時に埋め込んだ JSON。通信は画像の読み込みだけ。
+import { initPlayer, start as startSpeech, stop as stopSpeech, isCurrent, toggle as toggleSpeech, speechSupported } from './player';
 
 type QuestionItem = {
   type: 'q'; id: string; field: string; label: string;
   image: { src: string; w: number; h: number } | null;
   formula: string; hook: string; body: string; answer: string; review: boolean;
   columns: { id: string; title: string }[];
+  speech: string;
 };
 type ColumnItem = {
   type: 'c'; id: string; field: string; title: string; posts: string[];
   related: { id: string; label: string }[];
+  speech: string;
 };
 type Item = QuestionItem | ColumnItem;
 
@@ -87,6 +90,7 @@ function matches(i: Item): boolean {
 }
 
 function rebuild() {
+  stopSpeech();
   const pool = items.filter(matches);
   order = [...shuffle(pool.filter((i) => !read.has(i.id))), ...shuffle(pool.filter((i) => read.has(i.id)))];
   cursor = 0;
@@ -117,11 +121,14 @@ function updateCount() {
 
 // ---------------------------------------------------------------- カード
 
+const SPEAKER =
+  '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 function cardElement(item: Item, expanded: boolean): HTMLElement {
   const el = document.createElement('article');
-  el.className = `card card-${item.type}${read.has(item.id) ? ' is-read' : ''}${expanded ? ' is-open' : ''}`;
+  el.className = `card card-${item.type}${read.has(item.id) ? ' is-read' : ''}${expanded ? ' is-open' : ''}${isCurrent(item.id) ? ' is-speaking' : ''}`;
   el.dataset.id = item.id;
   el.innerHTML = item.type === 'q' ? questionHtml(item) : columnHtml(item);
   return el;
@@ -129,7 +136,10 @@ function cardElement(item: Item, expanded: boolean): HTMLElement {
 
 function actions(item: Item, primary: string): string {
   const on = fav.has(item.id);
-  return `<footer class="actions">${primary}<button class="btn-icon fav" data-act="fav" aria-pressed="${on}" aria-label="お気に入り">${on ? '★' : '☆'}</button></footer>`;
+  const speak = speechSupported
+    ? `<button class="btn-icon speak" data-act="speak" aria-label="読み上げ">${SPEAKER}</button>`
+    : '';
+  return `<footer class="actions">${primary}<span class="act-icons">${speak}<button class="btn-icon fav" data-act="fav" aria-pressed="${on}" aria-label="お気に入り">${on ? '★' : '☆'}</button></span></footer>`;
 }
 
 function questionHtml(q: QuestionItem): string {
@@ -307,6 +317,10 @@ document.addEventListener('click', (ev) => {
   if (!card) return;
   const id = card.dataset.id!;
   if (act === 'fav') return toggleFav(id);
+  if (act === 'speak') {
+    if (isCurrent(id)) return toggleSpeech();
+    return startSpeech(speakable(byId.get(id)!));
+  }
   if (act === 'toggle' || (!act && !card.closest('.sheet'))) {
     // カードのどこをタップしても開閉する。文字を選択中なら何もしない
     if (!act && getSelection()?.toString()) return;
@@ -315,6 +329,31 @@ document.addEventListener('click', (ev) => {
     else if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' });
   }
 });
+
+// ---------------------------------------------------------------- 読み上げ
+
+function speakable(item: Item) {
+  return { id: item.id, title: item.type === 'q' ? item.label : item.title, speech: item.speech };
+}
+
+// 読み終えた1件の次。フィードの並びに従い、まだ描画していなければ描画を進める
+function nextItem(id: string) {
+  const i = order.findIndex((x) => x.id === id);
+  if (i < 0 || i + 1 >= order.length) return undefined;
+  return speakable(order[i + 1]);
+}
+
+function reveal(id: string) {
+  if (!$sheet.hidden) return;
+  const i = order.findIndex((x) => x.id === id);
+  while (i >= cursor && cursor < order.length) more();
+  const el = $feed.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`);
+  if (!el) return;
+  el.classList.add('is-open');
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+initPlayer({ next: nextItem, reveal, done: markRead });
 
 rebuild();
 route();

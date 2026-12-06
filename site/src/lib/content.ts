@@ -10,6 +10,7 @@ import remarkRehype from 'remark-rehype';
 import rehypeKatex from 'rehype-katex';
 import rehypeStringify from 'rehype-stringify';
 import images from '../generated/images.json';
+import { markdownToSpeech, answerSpeech } from './speech';
 
 export const FIELDS = ['静電気', '電磁気', '直流回路', '交流回路', '三相交流', '過渡現象', '電子理論', '電気計測'];
 
@@ -25,6 +26,7 @@ export type QuestionItem = {
   answer: string;
   review: boolean;
   columns: { id: string; title: string }[];
+  speech: string;
 };
 
 export type ColumnItem = {
@@ -34,6 +36,7 @@ export type ColumnItem = {
   title: string;
   posts: string[];
   related: { id: string; label: string }[];
+  speech: string;
 };
 
 export type Item = QuestionItem | ColumnItem;
@@ -84,6 +87,16 @@ function questionLabel(q: Record<string, any>): string {
   return `${q.year}${session} 問${q.number}`;
 }
 
+// 読み上げ用の名前。R8 は「令和8年度」と読ませる
+function spokenLabel(q: Record<string, any>): string {
+  const y = String(q.year ?? '');
+  const era = y.startsWith('R') ? '令和' : y.startsWith('H') ? '平成' : '';
+  const n = y.replace(/^[RH]/, '');
+  const year = era ? `${era}${n === '1' ? '元' : n}年度` : y;
+  const session = q.session && q.session !== '単回' ? q.session : '';
+  return `${year}${session}、問${q.number}`;
+}
+
 export function loadItems(): Item[] {
   const questions = new Map(load('questions').map((q) => [q.id, q.data]));
   const columnsRaw = load('columns');
@@ -108,16 +121,22 @@ export function loadItems(): Item[] {
       columns: ((e.data.columns ?? []) as string[])
         .filter((c) => columnTitles.has(c))
         .map((c) => ({ id: c, title: columnTitles.get(c)! })),
+      speech: [
+        `${spokenLabel(q)}。${e.data.field ?? q.field ?? ''}。`,
+        `公式、${markdownToSpeech(String(e.data.formula ?? ''))}`,
+        markdownToSpeech(e.body),
+        `答えは、${answerSpeech(formatAnswer(q.answer ?? e.data.answer))}。`,
+      ].join('\n'),
     });
   }
 
   const withExplanation = new Set(items.map((i) => i.id));
   for (const c of columnsRaw) {
-    const posts = c.body
+    const sources = c.body
       .split(/^---\s*$/m)
       .map((p) => p.trim())
-      .filter(Boolean)
-      .map(render);
+      .filter(Boolean);
+    const posts = sources.map(render);
     items.push({
       type: 'c',
       id: c.id,
@@ -127,6 +146,7 @@ export function loadItems(): Item[] {
       related: ((c.data.related ?? []) as string[])
         .filter((r) => withExplanation.has(r))
         .map((r) => ({ id: r, label: questionLabel(questions.get(r)!) })),
+      speech: [`コラム。${c.data.title ?? ''}。`, ...sources.map(markdownToSpeech)].join('\n'),
     });
   }
   const nq = items.filter((i) => i.type === 'q').length;

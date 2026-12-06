@@ -85,6 +85,19 @@ const tabs = [
       </div>
     </div>
 
+    <!-- 読み上げ中だけ画面の下に出る操作バー -->
+    <div id="player" class="player" hidden>
+      <div class="player-track"><div id="player-progress" class="player-progress"></div></div>
+      <div class="player-row">
+        <button class="player-title" data-player="title" id="player-title"></button>
+        <button class="btn-icon" data-player="back" aria-label="1文戻る">⟲</button>
+        <button class="btn-icon player-main" data-player="toggle" id="player-toggle" aria-label="一時停止">⏸</button>
+        <button class="btn-icon" data-player="next" aria-label="次へ">⏭</button>
+        <button class="player-rate" data-player="rate" id="player-rate">1x</button>
+        <button class="btn-icon" data-player="stop" aria-label="閉じる">×</button>
+      </div>
+    </div>
+
     <div id="sheet" class="sheet" hidden>
       <div class="sheet-bar">
         <button class="btn-icon" data-act="close" aria-label="閉じる">←</button>

@@ -149,6 +149,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------------------------------------------------------------- カード */
 
 .card {
+  /* 読み上げで次の1件へ送ったとき、上部のヘッダーに隠れないようにする */
+  scroll-margin-top: 140px;
   padding: 14px 16px 6px;
   border-bottom: 1px solid var(--line);
   cursor: pointer;
@@ -384,8 +386,64 @@ button { font: inherit; color: inherit; cursor: pointer; }
   pointer-events: none;
 }
 
+/* ---------------------------------------------------------------- 読み上げ */
+
+.act-icons { display: flex; align-items: center; }
+.speak svg { display: block; margin: auto; }
+.card.is-speaking { box-shadow: inset 3px 0 0 var(--accent); }
+.card.is-speaking .speak { color: var(--accent); }
+
+.player {
+  position: fixed;
+  z-index: 25;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 600px;
+  margin: 0 auto;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.player[hidden] { display: none; }
+.player-track { height: 2px; background: var(--line); }
+.player-progress { height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
+.player-row { display: flex; align-items: center; gap: 2px; padding: 4px 8px 4px 16px; }
+.player-title {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.player .btn-icon { color: var(--fg); }
+.player-main { font-size: 22px; }
+.player-rate {
+  border: 1px solid var(--line);
+  background: none;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+body.has-player .end { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+body.has-player .sheet { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+
+@media (min-width: 900px) {
+  .player { left: calc(50% - 440px + 280px); right: auto; width: 600px; margin: 0; }
+}
+
 /* PC では左メニューが切り替えを受け持つので、上部のタブと絞り込みは隠す。上の規則より後に置く */
 @media (min-width: 900px) {
   .tabs, .chips { display: none; }
+  .card { scroll-margin-top: 56px; }
   .bar h1 { visibility: hidden; }
 }
