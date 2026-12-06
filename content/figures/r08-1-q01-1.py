@@ -1,0 +1,20 @@
+from figlib import plot, save
+
+fig, ax = plot(5.0, 3.6)
+# 横軸 Q・縦軸 V。エネルギーは直線の下の三角形の面積
+ax.fill([0, 8, 8], [0, 0, 2000], color="0.85", lw=0)
+ax.fill([0, 8, 8], [0, 0, 1000], color="0.55", lw=0)
+ax.plot([0, 8], [0, 1000], color="black", lw=2)
+ax.plot([0, 8], [0, 2000], color="black", lw=2, ls="--")
+ax.plot([8, 8], [0, 2000], color="black", lw=0.8)
+ax.text(6.2, 330, "前 4 J", ha="center", fontsize=13)
+ax.text(6.0, 1120,"増えた分 4 J", ha="center", fontsize=13)
+ax.text(8.2, 1000, "前 $C$ = 8 μF", va="center", fontsize=12)
+ax.text(8.2, 2000, "後 $C$ = 4 μF", va="center", fontsize=12)
+ax.set_xlim(0, 12)
+ax.set_ylim(0, 2300)
+ax.set_xticks([8])
+ax.set_yticks([1000, 2000])
+ax.set_xlabel("電荷 $Q$ [mC]")
+ax.set_ylabel("電圧 $V$ [V]")
+save(fig)
