@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers の静的アセットとして site/dist を配信する。
+  // ビルドは Cloudflare の Build command (npm run build) で済ませ、ここではアップロードだけを行う。
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "denken",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
