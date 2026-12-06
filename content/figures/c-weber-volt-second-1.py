@@ -1,0 +1,15 @@
+from figlib import plot, save
+
+fig, ax = plot(5.2, 3.6)
+ax.plot([0, 2], [0, 1], color="black", lw=2)
+ax.plot([0.8, 1.6, 1.6], [0.4, 0.4, 0.8], color="black", lw=1, ls="--")
+ax.text(1.2, 0.33, "1 s", ha="center", va="top", fontsize=12)
+ax.text(1.66, 0.6, "1 Wb", ha="left", va="center", fontsize=12)
+ax.text(0.3, 0.95, "傾き = 1 Wb/s\n→ 起電力 1 V", ha="left", va="top", fontsize=13)
+ax.set_xlim(0, 2.2)
+ax.set_ylim(0, 1.1)
+ax.set_xticks([])
+ax.set_yticks([])
+ax.set_xlabel("時間 $t$ [s]")
+ax.set_ylabel("磁束 $\\Phi$ [Wb]")
+save(fig)

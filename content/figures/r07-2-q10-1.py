@@ -1,0 +1,25 @@
+from figlib import plot, save
+import numpy as np
+
+fig, ax = plot(5.2, 3.8)
+t = np.linspace(0, 3.5, 300)
+ax.plot(t, 3 * (1 - np.exp(-t)), color="black", lw=1.6, ls="--")
+ax.plot(t, 1.5 * (1 - np.exp(-t / 0.5)), color="black", lw=2.4)
+# 最初の傾き 3 A/s の接線
+ax.plot([0, 1], [0, 3], color="black", lw=0.8, ls=":")
+ax.plot([0, 1], [3, 3], color="black", lw=0.6, ls=":")
+ax.plot([0, 0.5], [1.5, 1.5], color="black", lw=0.6, ls=":")
+ax.plot([0.5, 0.5], [0, 1.5], color="black", lw=0.6, ls=":")
+ax.plot([1, 1], [0, 3], color="black", lw=0.6, ls=":")
+ax.text(2.2, 2.0, "$R = 1$ Ω\n$\\tau = 1$ s", fontsize=12)
+ax.text(2.2, 0.8, "$R = 2$ Ω\n$\\tau = 0.5$ s", fontsize=12)
+ax.text(0.08, 2.0, "傾き\n3 A/s", fontsize=11)
+ax.set_xlim(0, 3.5)
+ax.set_ylim(0, 3.3)
+ax.set_xticks([0, 0.5, 1, 2, 3])
+ax.set_xticklabels(["0", "0.5", "1", "2", "3"])
+ax.set_yticks([0, 1.5, 3])
+ax.set_yticklabels(["0", "1.5", "3"])
+ax.set_xlabel("$t$ [s]")
+ax.set_ylabel("$i_L$ [A]")
+save(fig)

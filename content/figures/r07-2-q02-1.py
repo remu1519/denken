@@ -1,0 +1,20 @@
+from figlib import plot, save
+
+fig, ax = plot(5.6, 3.0)
+ax.axis("off")
+ax.plot([0, 3], [0, 0], color="black", lw=1, ls="--")
+for x, name in [(0, "A"), (3, "B")]:
+    ax.plot(x, 0, "o", color="black", ms=9)
+    ax.text(x, -0.35, name, ha="center", fontsize=14)
+ax.plot(1, 0, "o", color="black", ms=9)
+ax.text(1, -0.35, "P", ha="center", fontsize=14)
+arr = dict(arrowstyle="-|>", lw=2.2, color="black", mutation_scale=16)
+ax.annotate("", xy=(2.2, 0.55), xytext=(1, 0.55), arrowprops=arr)
+ax.text(1.6, 0.75, "A から $F_A$", ha="center", fontsize=13)
+ax.annotate("", xy=(0.7, -0.75), xytext=(1, -0.75), arrowprops=arr)
+ax.text(1.55, -0.85, "B から $F_B = F_A/4$", ha="left", fontsize=13)
+ax.text(0.5, 0.12, "1 m", ha="center", fontsize=12)
+ax.text(2.0, 0.12, "2 m", ha="center", fontsize=12)
+ax.set_xlim(-0.3, 3.3)
+ax.set_ylim(-1.15, 1.05)
+save(fig)

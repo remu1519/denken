@@ -1,0 +1,22 @@
+from figlib import plot, save
+import numpy as np
+
+fig, ax = plot(5.0, 3.6)
+V = np.linspace(0, 620, 10)
+ax.plot(V, 2 * V, color="black", lw=2.4)
+ax.plot(V, 1 * V, color="black", lw=1.4, ls="--")
+ax.axhline(500, color="black", lw=0.8, ls=":")
+ax.plot([250, 250], [0, 500], color="black", lw=0.8)
+ax.plot([500, 500], [0, 500], color="black", lw=0.8)
+ax.plot([250], [500], "ko")
+ax.plot([500], [500], "ko", mfc="white")
+ax.text(20, 530, "共通の電荷 $Q$", fontsize=12)
+ax.text(300, 980, "2 μF", fontsize=12)
+ax.text(520, 420, "1 μF", fontsize=12)
+ax.set_xlim(0, 640)
+ax.set_ylim(0, 1100)
+ax.set_xticks([0, 250, 500])
+ax.set_yticks([0, 500, 1000])
+ax.set_xlabel("電圧 $V$ [V]")
+ax.set_ylabel("電荷 $Q$ [μC]")
+save(fig)

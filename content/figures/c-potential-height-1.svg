@@ -1,0 +1,1026 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="446.815352pt" height="248.96pt" viewBox="0 0 446.815352 248.96" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-06T10:38:20.586439</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 248.96 
+L 446.815352 248.96 
+L 446.815352 0 
+L 0 0 
+L 0 248.96 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 52.615352 225.36 
+L 443.215352 225.36 
+L 443.215352 3.6 
+L 52.615352 3.6 
+L 52.615352 225.36 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m97b599ad67" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m97b599ad67" x="70.369897" y="225.36" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <!-- 電源− -->
+      <g transform="translate(53.275913 243.798477) scale(0.13 -0.13)">
+       <defs>
+        <path id="IPAPGothic-b4a" d="M 2956 4378 
+L 2956 4741 
+L 1053 4741 
+L 1053 5106 
+L 5338 5106 
+L 5338 4741 
+L 3397 4741 
+L 3397 4378 
+L 5797 4378 
+L 5797 3084 
+L 5344 3084 
+L 5344 4031 
+L 3397 4031 
+L 3397 2638 
+L 2956 2638 
+L 2956 4031 
+L 1047 4031 
+L 1047 3072 
+L 594 3072 
+L 594 4378 
+L 2956 4378 
+z
+M 3366 544 
+L 3366 238 
+Q 3366 59 3500 31 
+Q 3603 6 4491 6 
+Q 5219 6 5347 31 
+Q 5556 78 5584 281 
+Q 5609 500 5616 684 
+L 6038 556 
+Q 6028 -109 5797 -256 
+Q 5619 -378 4422 -378 
+Q 3256 -378 3128 -313 
+Q 2963 -225 2963 91 
+L 2963 544 
+L 1456 544 
+L 1456 166 
+L 1034 166 
+L 1034 2400 
+L 5316 2400 
+L 5316 544 
+L 3366 544 
+z
+M 2963 2059 
+L 1456 2059 
+L 1456 1666 
+L 2963 1666 
+L 2963 2059 
+z
+M 3366 2059 
+L 3366 1666 
+L 4900 1666 
+L 4900 2059 
+L 3366 2059 
+z
+M 2963 1325 
+L 1456 1325 
+L 1456 897 
+L 2963 897 
+L 2963 1325 
+z
+M 3366 1325 
+L 3366 897 
+L 4900 897 
+L 4900 1325 
+L 3366 1325 
+z
+M 1338 3688 
+L 2663 3688 
+L 2663 3375 
+L 1338 3375 
+L 1338 3688 
+z
+M 1338 3072 
+L 2663 3072 
+L 2663 2753 
+L 1338 2753 
+L 1338 3072 
+z
+M 3691 3688 
+L 5053 3688 
+L 5053 3375 
+L 3691 3375 
+L 3691 3688 
+z
+M 3691 3072 
+L 5053 3072 
+L 5053 2753 
+L 3691 2753 
+L 3691 3072 
+z
+" transform="scale(0.015625)"/>
+        <path id="IPAPGothic-67a" d="M 4141 3909 
+L 5588 3909 
+L 5588 1669 
+L 4434 1669 
+L 4434 -6 
+Q 4434 -272 4313 -363 
+Q 4213 -447 3944 -447 
+Q 3647 -447 3278 -397 
+L 3213 56 
+Q 3603 -13 3809 -13 
+Q 3994 -13 3994 191 
+L 3994 1669 
+L 2791 1669 
+L 2791 3909 
+L 3719 3909 
+Q 3819 4225 3884 4588 
+L 2372 4588 
+L 2372 2866 
+Q 2372 1806 2238 1106 
+Q 2075 259 1619 -434 
+L 1278 -78 
+Q 1931 922 1931 2550 
+L 1931 4978 
+L 5972 4978 
+L 5972 4588 
+L 4338 4588 
+Q 4238 4178 4141 3909 
+z
+M 5159 3550 
+L 3219 3550 
+L 3219 2981 
+L 5159 2981 
+L 5159 3550 
+z
+M 3219 2628 
+L 3219 2034 
+L 5159 2034 
+L 5159 2628 
+L 3219 2628 
+z
+M 1178 2400 
+Q 775 2888 294 3256 
+L 581 3597 
+Q 1041 3272 1491 2766 
+L 1178 2400 
+z
+M 1375 3903 
+Q 963 4403 491 4769 
+L 794 5100 
+Q 1303 4731 1688 4263 
+L 1375 3903 
+z
+M 331 -109 
+Q 850 797 1172 1931 
+L 1534 1656 
+Q 1184 403 716 -434 
+L 331 -109 
+z
+M 2206 78 
+Q 2728 578 3019 1331 
+L 3438 1159 
+Q 3113 328 2541 -263 
+L 2206 78 
+z
+M 5688 -141 
+Q 5275 675 4788 1184 
+L 5178 1416 
+Q 5713 853 6106 178 
+L 5688 -141 
+z
+" transform="scale(0.015625)"/>
+        <path id="IPAPGothic-7f" d="M 3675 1875 
+L 359 1875 
+L 359 2228 
+L 3675 2228 
+L 3675 1875 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#IPAPGothic-b4a"/>
+       <use xlink:href="#IPAPGothic-67a" transform="translate(100 0)"/>
+       <use xlink:href="#IPAPGothic-7f" transform="translate(200 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m97b599ad67" x="121.09717" y="225.36" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <!-- 電源+ -->
+      <g transform="translate(104.003185 243.798477) scale(0.13 -0.13)">
+       <defs>
+        <path id="IPAPGothic-e" d="M 3675 1875 
+L 2216 1875 
+L 2216 288 
+L 1831 288 
+L 1831 1875 
+L 359 1875 
+L 359 2228 
+L 1831 2228 
+L 1831 3725 
+L 2216 3725 
+L 2216 2228 
+L 3675 2228 
+L 3675 1875 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#IPAPGothic-b4a"/>
+       <use xlink:href="#IPAPGothic-67a" transform="translate(100 0)"/>
+       <use xlink:href="#IPAPGothic-e" transform="translate(200 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m97b599ad67" x="171.824442" y="225.36" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <!-- A -->
+      <g transform="translate(167.682724 243.798477) scale(0.13 -0.13)">
+       <defs>
+        <path id="IPAPGothic-24" d="M 4056 63 
+L 3444 63 
+L 2938 1409 
+L 1100 1409 
+L 603 63 
+L -6 63 
+L 1806 4666 
+L 2259 4666 
+L 4056 63 
+z
+M 2778 1863 
+L 2316 3078 
+Q 2125 3588 2028 4000 
+L 2009 4000 
+Q 1897 3563 1716 3078 
+L 1263 1863 
+L 2778 1863 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#IPAPGothic-24"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m97b599ad67" x="222.551715" y="225.36" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <!-- B -->
+      <g transform="translate(218.266793 243.798477) scale(0.13 -0.13)">
+       <defs>
+        <path id="IPAPGothic-25" d="M 2688 2425 
+Q 3816 2225 3816 1338 
+Q 3816 556 3041 222 
+Q 2672 63 2094 63 
+L 609 63 
+L 609 4634 
+L 1916 4634 
+Q 2494 4634 2869 4500 
+Q 3644 4222 3644 3491 
+Q 3644 2609 2688 2447 
+L 2688 2425 
+z
+M 1159 2656 
+L 1844 2656 
+Q 3063 2656 3063 3431 
+Q 3063 4181 1881 4181 
+L 1159 4181 
+L 1159 2656 
+z
+M 1159 522 
+L 2016 522 
+Q 3222 522 3222 1369 
+Q 3222 1897 2625 2100 
+Q 2278 2222 1875 2222 
+L 1159 2222 
+L 1159 522 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#IPAPGothic-25"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m97b599ad67" x="273.278988" y="225.36" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <!-- 右端 -->
+      <g transform="translate(260.278988 243.798477) scale(0.13 -0.13)">
+       <defs>
+        <path id="IPAPGothic-3d3" d="M 2250 2406 
+L 5428 2406 
+L 5428 -384 
+L 4953 -384 
+L 4953 0 
+L 2366 0 
+L 2366 -384 
+L 1891 -384 
+L 1891 1875 
+Q 1316 1134 653 659 
+L 347 1025 
+Q 1744 2053 2366 3719 
+L 538 3719 
+L 538 4147 
+L 2506 4147 
+Q 2656 4634 2769 5247 
+L 3253 5209 
+Q 3169 4772 2997 4147 
+L 5916 4147 
+L 5916 3719 
+L 2856 3719 
+Q 2588 2928 2250 2406 
+z
+M 2366 1991 
+L 2366 422 
+L 4953 422 
+L 4953 1991 
+L 2366 1991 
+z
+" transform="scale(0.015625)"/>
+        <path id="IPAPGothic-a85" d="M 4034 2138 
+L 5888 2138 
+L 5888 19 
+Q 5888 -225 5803 -306 
+Q 5719 -403 5478 -403 
+Q 5322 -403 5109 -384 
+L 5056 44 
+Q 5263 13 5331 13 
+Q 5478 13 5478 178 
+L 5478 1753 
+L 4866 1753 
+L 4866 -294 
+L 4481 -294 
+L 4481 1753 
+L 3931 1753 
+L 3931 -294 
+L 3553 -294 
+L 3553 1753 
+L 3003 1753 
+L 3003 -447 
+L 2594 -447 
+L 2594 2138 
+L 3631 2138 
+Q 3734 2413 3803 2747 
+L 2297 2747 
+L 2297 3144 
+L 6113 3144 
+L 6113 2747 
+L 4231 2747 
+Q 4153 2444 4034 2138 
+z
+M 1509 4072 
+L 2297 4072 
+L 2297 3675 
+L 306 3675 
+L 306 4072 
+L 1094 4072 
+L 1094 5184 
+L 1509 5184 
+L 1509 4072 
+z
+M 1306 838 
+L 1313 878 
+Q 1475 1713 1631 3122 
+L 1672 3463 
+L 2106 3366 
+Q 1913 1934 1709 966 
+Q 1966 1050 2325 1184 
+L 2356 825 
+Q 1306 397 403 147 
+L 250 556 
+Q 866 697 1306 838 
+z
+M 4391 4019 
+L 5350 4019 
+L 5350 4972 
+L 5753 4972 
+L 5753 3634 
+L 2650 3634 
+L 2650 4972 
+L 3059 4972 
+L 3059 4019 
+L 3975 4019 
+L 3975 5313 
+L 4391 5313 
+L 4391 4019 
+z
+M 775 1081 
+Q 663 2231 475 3219 
+L 866 3303 
+Q 1025 2541 1166 1203 
+L 775 1081 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#IPAPGothic-3d3"/>
+       <use xlink:href="#IPAPGothic-a85" transform="translate(100 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m97b599ad67" x="324.006261" y="225.36" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <!-- C -->
+      <g transform="translate(319.292745 243.798477) scale(0.13 -0.13)">
+       <defs>
+        <path id="IPAPGothic-26" d="M 4353 1088 
+Q 4181 694 3859 428 
+Q 3313 -31 2559 -31 
+Q 1588 -31 959 653 
+Q 378 1294 378 2331 
+Q 378 3406 1013 4078 
+Q 1619 4725 2534 4725 
+Q 3813 4725 4322 3628 
+L 3809 3391 
+Q 3425 4238 2541 4238 
+Q 1891 4238 1453 3744 
+Q 994 3216 994 2322 
+Q 994 1550 1384 1056 
+Q 1841 472 2563 472 
+Q 3456 472 3878 1319 
+L 4353 1088 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#IPAPGothic-26"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m97b599ad67" x="374.733533" y="225.36" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <!-- D -->
+      <g transform="translate(369.813846 243.798477) scale(0.13 -0.13)">
+       <defs>
+        <path id="IPAPGothic-27" d="M 609 4634 
+L 1984 4634 
+Q 3159 4634 3791 4050 
+Q 4456 3444 4456 2356 
+Q 4456 1047 3516 441 
+Q 2925 63 1941 63 
+L 609 63 
+L 609 4634 
+z
+M 1172 556 
+L 1894 556 
+Q 3853 556 3853 2356 
+Q 3853 4147 1928 4147 
+L 1172 4147 
+L 1172 556 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#IPAPGothic-27"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m97b599ad67" x="425.460806" y="225.36" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <!-- 電源− -->
+      <g transform="translate(408.366822 243.798477) scale(0.13 -0.13)">
+       <use xlink:href="#IPAPGothic-b4a"/>
+       <use xlink:href="#IPAPGothic-67a" transform="translate(100 0)"/>
+       <use xlink:href="#IPAPGothic-7f" transform="translate(200 0)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9">
+      <defs>
+       <path id="m1d74ea0c3b" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m1d74ea0c3b" x="52.615352" y="216.12" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <!-- 0 -->
+      <g transform="translate(37.427383 221.839238) scale(0.13 -0.13)">
+       <defs>
+        <path id="IPAPGothic-13" d="M 2038 4725 
+Q 2881 4725 3334 3944 
+Q 3694 3325 3694 2344 
+Q 3694 1372 3334 741 
+Q 2888 -31 2016 -31 
+Q 1147 -31 700 741 
+Q 341 1372 341 2350 
+Q 341 3713 1000 4334 
+Q 1419 4725 2038 4725 
+z
+M 2016 4263 
+Q 1516 4263 1228 3756 
+Q 934 3244 934 2341 
+Q 934 1456 1222 947 
+Q 1513 447 2016 447 
+Q 2619 447 2909 1150 
+Q 3100 1622 3100 2375 
+Q 3100 3253 2806 3756 
+Q 2509 4263 2016 4263 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#IPAPGothic-13"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m1d74ea0c3b" x="52.615352" y="179.16" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <!-- 20 -->
+      <g transform="translate(29.239414 184.879238) scale(0.13 -0.13)">
+       <defs>
+        <path id="IPAPGothic-15" d="M 3659 63 
+L 447 63 
+L 447 594 
+Q 825 1475 1894 2203 
+L 2072 2322 
+Q 2619 2697 2791 2906 
+Q 2988 3150 2988 3444 
+Q 2988 3769 2756 4000 
+Q 2500 4256 2084 4256 
+Q 1250 4256 991 3328 
+L 497 3506 
+Q 853 4725 2116 4725 
+Q 2806 4725 3216 4316 
+Q 3575 3947 3575 3425 
+Q 3575 3038 3344 2722 
+Q 3131 2416 2366 1938 
+L 2231 1856 
+Q 1256 1253 978 569 
+L 3659 569 
+L 3659 63 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#IPAPGothic-15"/>
+       <use xlink:href="#IPAPGothic-13" transform="translate(62.984375 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m1d74ea0c3b" x="52.615352" y="142.2" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <!-- 40 -->
+      <g transform="translate(29.239414 147.919238) scale(0.13 -0.13)">
+       <defs>
+        <path id="IPAPGothic-17" d="M 3813 1159 
+L 3056 1159 
+L 3056 63 
+L 2544 63 
+L 2544 1159 
+L 197 1159 
+L 197 1672 
+L 2453 4678 
+L 3056 4678 
+L 3056 1634 
+L 3813 1634 
+L 3813 1159 
+z
+M 2575 4109 
+L 2556 4109 
+Q 2278 3659 2000 3284 
+L 759 1634 
+L 2544 1634 
+L 2544 3144 
+Q 2544 3472 2575 4109 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#IPAPGothic-17"/>
+       <use xlink:href="#IPAPGothic-13" transform="translate(62.984375 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m1d74ea0c3b" x="52.615352" y="105.24" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <!-- 60 -->
+      <g transform="translate(29.239414 110.959238) scale(0.13 -0.13)">
+       <defs>
+        <path id="IPAPGothic-19" d="M 1056 2328 
+Q 1509 2981 2234 2981 
+Q 2906 2981 3316 2513 
+Q 3675 2106 3675 1522 
+Q 3675 884 3272 434 
+Q 2853 -31 2178 -31 
+Q 1375 -31 922 581 
+Q 481 1178 481 2228 
+Q 481 3425 1013 4109 
+Q 1494 4725 2272 4725 
+Q 3191 4725 3609 4025 
+L 3150 3775 
+Q 2894 4263 2300 4263 
+Q 1119 4263 1031 2328 
+L 1056 2328 
+z
+M 2141 2547 
+Q 1684 2547 1384 2206 
+Q 1116 1900 1116 1541 
+Q 1116 1156 1353 844 
+Q 1672 428 2159 428 
+Q 2669 428 2941 844 
+Q 3125 1128 3125 1503 
+Q 3125 1944 2881 2228 
+Q 2600 2547 2141 2547 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#IPAPGothic-19"/>
+       <use xlink:href="#IPAPGothic-13" transform="translate(62.984375 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m1d74ea0c3b" x="52.615352" y="68.28" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <!-- 80 -->
+      <g transform="translate(29.239414 73.999238) scale(0.13 -0.13)">
+       <defs>
+        <path id="IPAPGothic-1b" d="M 2541 2425 
+Q 3700 2031 3700 1197 
+Q 3700 541 3100 197 
+Q 2663 -56 2016 -56 
+Q 1366 -56 928 197 
+Q 347 531 347 1178 
+Q 347 1988 1409 2381 
+L 1409 2400 
+Q 481 2734 481 3506 
+Q 481 4100 981 4456 
+Q 1406 4756 2019 4756 
+Q 2703 4756 3131 4403 
+Q 3553 4069 3553 3566 
+Q 3553 2706 2541 2444 
+L 2541 2425 
+z
+M 2025 2625 
+Q 2997 2856 2997 3528 
+Q 2997 3916 2675 4150 
+Q 2413 4347 2016 4347 
+Q 1606 4347 1331 4128 
+Q 1050 3897 1050 3519 
+Q 1050 3147 1353 2925 
+Q 1494 2809 1722 2719 
+Q 1959 2622 2016 2622 
+Q 2019 2622 2025 2625 
+z
+M 1978 2206 
+Q 922 1928 922 1216 
+Q 922 775 1313 556 
+Q 1606 391 2009 391 
+Q 2575 391 2881 697 
+Q 3106 922 3106 1247 
+Q 3106 1591 2791 1847 
+Q 2609 1991 2350 2097 
+Q 2072 2206 1991 2206 
+Q 1984 2206 1978 2206 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#IPAPGothic-1b"/>
+       <use xlink:href="#IPAPGothic-13" transform="translate(62.984375 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m1d74ea0c3b" x="52.615352" y="31.32" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <!-- 100 -->
+      <g transform="translate(21.051445 37.039238) scale(0.13 -0.13)">
+       <defs>
+        <path id="IPAPGothic-14" d="M 2463 63 
+L 1900 63 
+L 1900 4103 
+Q 1372 3922 788 3797 
+L 684 4231 
+Q 1522 4441 2106 4728 
+L 2463 4728 
+L 2463 63 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#IPAPGothic-14"/>
+       <use xlink:href="#IPAPGothic-13" transform="translate(62.984375 0)"/>
+       <use xlink:href="#IPAPGothic-13" transform="translate(125.96875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_15">
+     <!-- 電位 [V] -->
+     <g transform="translate(15.038477 137.274687) rotate(-90) scale(0.13 -0.13)">
+      <defs>
+       <path id="IPAPGothic-39b" d="M 1566 3669 
+L 1566 -447 
+L 1113 -447 
+L 1113 2728 
+Q 856 2288 544 1863 
+L 294 2253 
+Q 1209 3528 1591 5244 
+L 2034 5147 
+Q 1838 4313 1566 3669 
+z
+M 4075 3944 
+L 5791 3944 
+L 5791 3528 
+L 2047 3528 
+L 2047 3944 
+L 3600 3944 
+L 3600 5106 
+L 4075 5106 
+L 4075 3944 
+z
+M 4025 225 
+L 4031 256 
+Q 4456 1591 4691 3213 
+L 5184 3091 
+Q 4878 1463 4488 225 
+L 6009 225 
+L 6009 -191 
+L 1838 -191 
+L 1838 225 
+L 4025 225 
+z
+M 3000 556 
+Q 2791 1869 2431 2988 
+L 2891 3116 
+Q 3225 2194 3506 709 
+L 3000 556 
+z
+" transform="scale(0.015625)"/>
+       <path id="IPAPGothic-3" transform="scale(0.015625)"/>
+       <path id="IPAPGothic-3e" d="M 1706 -991 
+L 581 -991 
+L 581 4750 
+L 1706 4750 
+L 1706 4438 
+L 1028 4438 
+L 1028 -678 
+L 1706 -678 
+L 1706 -991 
+z
+" transform="scale(0.015625)"/>
+       <path id="IPAPGothic-39" d="M 4078 4634 
+L 2222 0 
+L 1806 0 
+L -6 4634 
+L 622 4634 
+L 1703 1766 
+Q 1916 1194 2034 784 
+L 2053 784 
+Q 2188 1256 2381 1766 
+L 3450 4634 
+L 4078 4634 
+z
+" transform="scale(0.015625)"/>
+       <path id="IPAPGothic-40" d="M 1322 -991 
+L 197 -991 
+L 197 -678 
+L 875 -678 
+L 875 4438 
+L 197 4438 
+L 197 4750 
+L 1322 4750 
+L 1322 -991 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#IPAPGothic-b4a"/>
+      <use xlink:href="#IPAPGothic-39b" transform="translate(100 0)"/>
+      <use xlink:href="#IPAPGothic-3" transform="translate(200 0)"/>
+      <use xlink:href="#IPAPGothic-3e" transform="translate(227 0)"/>
+      <use xlink:href="#IPAPGothic-39" transform="translate(256.984375 0)"/>
+      <use xlink:href="#IPAPGothic-40" transform="translate(320.703125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_15">
+    <path d="M 70.369897 216.12 
+L 121.09717 31.32 
+L 171.824442 68.28 
+L 222.551715 105.24 
+L 273.278988 142.2 
+L 324.006261 179.16 
+L 374.733533 201.336 
+L 425.460806 216.12 
+" clip-path="url(#p5da011c429)" style="fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="mef4975c6d2" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #000000"/>
+    </defs>
+    <g clip-path="url(#p5da011c429)">
+     <use xlink:href="#mef4975c6d2" x="70.369897" y="216.12" style="stroke: #000000"/>
+     <use xlink:href="#mef4975c6d2" x="121.09717" y="31.32" style="stroke: #000000"/>
+     <use xlink:href="#mef4975c6d2" x="171.824442" y="68.28" style="stroke: #000000"/>
+     <use xlink:href="#mef4975c6d2" x="222.551715" y="105.24" style="stroke: #000000"/>
+     <use xlink:href="#mef4975c6d2" x="273.278988" y="142.2" style="stroke: #000000"/>
+     <use xlink:href="#mef4975c6d2" x="324.006261" y="179.16" style="stroke: #000000"/>
+     <use xlink:href="#mef4975c6d2" x="374.733533" y="201.336" style="stroke: #000000"/>
+     <use xlink:href="#mef4975c6d2" x="425.460806" y="216.12" style="stroke: #000000"/>
+    </g>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 171.824442 201.336 
+L 374.733533 201.336 
+" clip-path="url(#p5da011c429)" style="fill: none; stroke-dasharray: 1.5,2.475; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.5"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 52.615352 225.36 
+L 52.615352 3.6 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 52.615352 225.36 
+L 443.215352 225.36 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <!-- 0 -->
+    <g transform="translate(66.275913 208.12) scale(0.13 -0.13)">
+     <use xlink:href="#IPAPGothic-13"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <!-- 100 -->
+    <g transform="translate(108.815217 23.32) scale(0.13 -0.13)">
+     <use xlink:href="#IPAPGothic-14"/>
+     <use xlink:href="#IPAPGothic-13" transform="translate(62.984375 0)"/>
+     <use xlink:href="#IPAPGothic-13" transform="translate(125.96875 0)"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <!-- 80 -->
+    <g transform="translate(163.636474 60.28) scale(0.13 -0.13)">
+     <use xlink:href="#IPAPGothic-1b"/>
+     <use xlink:href="#IPAPGothic-13" transform="translate(62.984375 0)"/>
+    </g>
+   </g>
+   <g id="text_19">
+    <!-- 60 -->
+    <g transform="translate(214.363746 97.24) scale(0.13 -0.13)">
+     <use xlink:href="#IPAPGothic-19"/>
+     <use xlink:href="#IPAPGothic-13" transform="translate(62.984375 0)"/>
+    </g>
+   </g>
+   <g id="text_20">
+    <!-- 40 -->
+    <g transform="translate(265.091019 134.2) scale(0.13 -0.13)">
+     <use xlink:href="#IPAPGothic-17"/>
+     <use xlink:href="#IPAPGothic-13" transform="translate(62.984375 0)"/>
+    </g>
+   </g>
+   <g id="text_21">
+    <!-- 20 -->
+    <g transform="translate(315.818292 171.16) scale(0.13 -0.13)">
+     <use xlink:href="#IPAPGothic-15"/>
+     <use xlink:href="#IPAPGothic-13" transform="translate(62.984375 0)"/>
+    </g>
+   </g>
+   <g id="text_22">
+    <!-- 8 -->
+    <g transform="translate(370.639549 193.336) scale(0.13 -0.13)">
+     <use xlink:href="#IPAPGothic-1b"/>
+    </g>
+   </g>
+   <g id="text_23">
+    <!-- 0 -->
+    <g transform="translate(421.366822 208.12) scale(0.13 -0.13)">
+     <use xlink:href="#IPAPGothic-13"/>
+    </g>
+   </g>
+   <g id="patch_5">
+    <path d="M 171.824442 71.399884 
+Q 171.824442 134.807061 171.824442 198.214239 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 169.224442 76.599884 
+L 171.824442 71.399884 
+L 174.424442 76.599884 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 174.424442 193.014239 
+L 171.824442 198.214239 
+L 169.224442 193.014239 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_24">
+    <!-- A−D -->
+    <g transform="translate(179.433533 129.2) scale(0.13 -0.13)">
+     <use xlink:href="#IPAPGothic-24"/>
+     <use xlink:href="#IPAPGothic-7f" transform="translate(63.71875 0)"/>
+     <use xlink:href="#IPAPGothic-27" transform="translate(126.703125 0)"/>
+    </g>
+    <!-- 72 V -->
+    <g transform="translate(179.433533 142.2) scale(0.13 -0.13)">
+     <defs>
+      <path id="IPAPGothic-1a" d="M 3597 4263 
+Q 2238 2106 1778 63 
+L 1131 63 
+Q 1584 1838 2950 4128 
+L 428 4128 
+L 428 4634 
+L 3597 4634 
+L 3597 4263 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#IPAPGothic-1a"/>
+     <use xlink:href="#IPAPGothic-15" transform="translate(62.984375 0)"/>
+     <use xlink:href="#IPAPGothic-3" transform="translate(125.96875 0)"/>
+     <use xlink:href="#IPAPGothic-39" transform="translate(152.96875 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5da011c429">
+   <rect x="52.615352" y="3.6" width="390.6" height="221.76"/>
+  </clipPath>
+ </defs>
+</svg>

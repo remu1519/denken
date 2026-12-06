@@ -1,0 +1,21 @@
+from figlib import plot, save
+import numpy as np
+
+fig, ax = plot(5.0, 3.8)
+t = np.linspace(0, 1, 200)
+ax.plot(t, t**2, color="black", lw=2)
+th = 1 / np.sqrt(2)
+ax.plot([0, th, th], [0.5, 0.5, 0], color="black", lw=1, ls="--")
+ax.plot([0, 1, 1], [1, 1, 0], color="black", lw=1, ls=":")
+ax.text(0.5, 0.95, "$x \\propto t^2$", fontsize=13, ha="center", va="top")
+ax.set_xticks([0.5, th, 1])
+ax.set_xticklabels(["$0.5T$", "$0.71T$", "$T$"], fontsize=12)
+ax.set_yticks([0.5, 1])
+ax.set_yticklabels(["$\\dfrac{d}{2}$", "$d$"], fontsize=14)
+ax.set_xlabel("時間", fontsize=12)
+ax.set_ylabel("進んだ距離 $x$", fontsize=12)
+ax.set_xlim(0, 1.08)
+ax.set_ylim(0, 1.1)
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
+save(fig)
