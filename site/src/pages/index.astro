@@ -1,0 +1,57 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/app.css';
+import { loadItems, FIELDS } from '../lib/content';
+
+const items = loadItems();
+const present = new Set(items.map((i) => i.field));
+const fields = FIELDS.filter((f) => present.has(f));
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <title>電験 理論フィード</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="bar">
+        <h1>電験 理論</h1>
+        <span class="count" id="count"></span>
+      </div>
+      <nav class="chips" id="chips" aria-label="絞り込み">
+        <button class="chip" data-filter="all" aria-pressed="true">すべて</button>
+        <button class="chip" data-filter="fav" aria-pressed="false">★ お気に入り</button>
+        {fields.map((f) => (
+          <button class="chip" data-filter={f} aria-pressed="false">{f}</button>
+        ))}
+      </nav>
+    </header>
+
+    <main id="feed" class="feed" aria-live="polite"></main>
+    <div id="sentinel" class="sentinel"></div>
+    <div id="end" class="end" hidden>
+      <p>ひととおり読みました</p>
+      <button class="btn" data-act="reshuffle">もう一周</button>
+    </div>
+    {items.length === 0 && (
+      <p class="empty">まだ解説がありません。<code>make all</code> で生成してから <code>make site</code> でビルドします。</p>
+    )}
+
+    <div id="sheet" class="sheet" hidden>
+      <div class="sheet-bar">
+        <button class="btn-icon" data-act="close" aria-label="閉じる">←</button>
+      </div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </div>
+
+    <script type="application/json" id="feed-data" set:html={JSON.stringify(items).replace(/</g, '\\u003c')} />
+    <script>
+      import '../scripts/feed.ts';
+    </script>
+  </body>
+</html>

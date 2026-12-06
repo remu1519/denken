@@ -1,0 +1,269 @@
+:root {
+  --bg: #ffffff;
+  --fg: #0f1419;
+  --sub: #536471;
+  --line: #eff3f4;
+  --chip: #f2f4f5;
+  --accent: #1d9bf0;
+  --warn: #d4761f;
+  --star: #f4b400;
+  --img-filter: none;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --fg: #e7e9ea;
+    --sub: #8b98a5;
+    --line: #2f3336;
+    --chip: #16181c;
+    --accent: #1d9bf0;
+    --warn: #f0a050;
+    /* 白地の問題画像を暗い画面になじませる */
+    --img-filter: invert(0.92) hue-rotate(180deg);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0 auto;
+  max-width: 600px;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  border-inline: 1px solid var(--line);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.no-scroll { overflow: hidden; }
+
+a { color: var(--accent); text-decoration: none; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* ---------------------------------------------------------------- ヘッダー */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+}
+
+.bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 16px 4px;
+}
+
+.bar h1 { margin: 0; font-size: 19px; font-weight: 800; }
+
+.count { color: var(--sub); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 16px 10px;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+/* ---------------------------------------------------------------- カード */
+
+.card {
+  padding: 14px 16px 6px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.sheet .card { cursor: auto; border-bottom: 0; }
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.meta .label { color: var(--sub); }
+.meta .label:hover { text-decoration: underline; }
+
+.tag { color: var(--fg); font-weight: 700; }
+
+.is-read .meta::after {
+  content: "既読";
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.badge {
+  font-size: 12px;
+  color: var(--warn);
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 0 5px;
+  line-height: 1.5;
+}
+
+.formula, .hook { margin: 6px 0 0; }
+.formula { font-size: 17px; font-weight: 600; }
+.lbl {
+  display: inline-block;
+  min-width: 3.5em;
+  margin-right: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sub);
+}
+
+.qimg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  filter: var(--img-filter);
+}
+
+.ctitle { margin: 6px 0 0; font-size: 17px; line-height: 1.45; }
+
+.thread {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.post {
+  position: relative;
+  padding: 0 0 10px 18px;
+}
+.post::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sub);
+}
+.post:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 1.2em;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+.pno { font-size: 12px; color: var(--sub); }
+
+.card:not(.is-open) .post.extra { display: none; }
+.card:not(.is-open) .post:nth-child(2):not(:last-child) .prose { -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
+
+.more { display: none; }
+.is-open .more { display: block; }
+
+.prose > :first-child { margin-top: 0; }
+.prose p { margin: 0.4em 0; }
+.prose h2 { font-size: 14px; color: var(--sub); margin: 14px 0 4px; font-weight: 700; }
+.prose ol, .prose ul { margin: 0.3em 0; padding-left: 1.4em; }
+.prose li { margin: 0.2em 0; }
+.prose .katex-display { margin: 0.6em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.card-q .more .prose { margin-top: 10px; }
+
+.answer { margin: 12px 0 0; font-size: 17px; }
+.answer strong { font-size: 20px; }
+
+.links { margin: 10px 0 0; font-size: 14px; color: var(--sub); }
+.links a { margin-left: 6px; }
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.btn {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  padding: 8px 0;
+  font-size: 15px;
+}
+
+.btn-icon {
+  border: 0;
+  background: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 20px;
+  color: var(--sub);
+}
+.fav[aria-pressed="true"] { color: var(--star); }
+
+.when-open { display: none; }
+.is-open .when-open { display: inline; }
+.is-open .when-closed { display: none; }
+.sheet [data-act="toggle"] { visibility: hidden; }
+
+/* ---------------------------------------------------------------- 末尾 */
+
+.sentinel { height: 1px; }
+
+.end, .empty {
+  padding: 40px 16px calc(60px + env(safe-area-inset-bottom));
+  text-align: center;
+  color: var(--sub);
+}
+.end p { margin: 0 0 8px; }
+
+/* ---------------------------------------------------------------- 詳細シート */
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow-y: auto;
+  background: var(--bg);
+  max-width: 600px;
+  margin: 0 auto;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.sheet-bar {
+  position: sticky;
+  top: 0;
+  padding: calc(4px + env(safe-area-inset-top)) 8px 4px;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.sheet-bar .btn-icon { color: var(--fg); }

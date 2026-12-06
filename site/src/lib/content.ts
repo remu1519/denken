@@ -1,0 +1,131 @@
+// ビルド時に content/ の Markdown を読み、フィード用のデータに変換する。
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import path from 'node:path';
+import matter from 'gray-matter';
+import { unified } from 'unified';
+import remarkParse from 'remark-parse';
+import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
+import remarkRehype from 'remark-rehype';
+import rehypeKatex from 'rehype-katex';
+import rehypeStringify from 'rehype-stringify';
+import images from '../generated/images.json';
+
+export const FIELDS = ['静電気', '電磁気', '直流回路', '交流回路', '三相交流', '過渡現象', '電子理論', '電気計測'];
+
+export type QuestionItem = {
+  type: 'q';
+  id: string;
+  field: string;
+  label: string;
+  image: { src: string; w: number; h: number } | null;
+  formula: string;
+  hook: string;
+  body: string;
+  answer: string;
+  review: boolean;
+  columns: { id: string; title: string }[];
+};
+
+export type ColumnItem = {
+  type: 'c';
+  id: string;
+  field: string;
+  title: string;
+  posts: string[];
+  related: { id: string; label: string }[];
+};
+
+export type Item = QuestionItem | ColumnItem;
+
+const contentDir = path.resolve(process.env.CONTENT_DIR ?? '../content');
+
+const md = unified()
+  .use(remarkParse)
+  .use(remarkGfm)
+  .use(remarkMath)
+  .use(remarkRehype)
+  .use(rehypeKatex, { strict: false, throwOnError: false })
+  .use(rehypeStringify);
+
+function render(src: string): string {
+  return String(md.processSync(src));
+}
+
+function renderInline(src: string): string {
+  return render(src).trim().replace(/^<p>/, '').replace(/<\/p>$/, '');
+}
+
+function load(dir: string): { id: string; data: Record<string, any>; body: string }[] {
+  const full = path.join(contentDir, dir);
+  if (!existsSync(full)) return [];
+  return readdirSync(full)
+    .filter((f) => f.endsWith('.md'))
+    .sort()
+    .map((f) => {
+      const { data, content } = matter(readFileSync(path.join(full, f), 'utf-8'));
+      return { id: f.replace(/\.md$/, ''), data, body: content };
+    });
+}
+
+function formatAnswer(a: unknown): string {
+  if (a && typeof a === 'object') {
+    return Object.entries(a as Record<string, unknown>)
+      .map(([k, v]) => `(${k}) ${formatAnswer(v)}`)
+      .join('　');
+  }
+  return a == null || a === '' ? '未登録' : `(${a})`;
+}
+
+function questionLabel(q: Record<string, any>): string {
+  const session = q.session && q.session !== '単回' ? q.session : '';
+  return `${q.year}${session} 問${q.number}`;
+}
+
+export function loadItems(): Item[] {
+  const questions = new Map(load('questions').map((q) => [q.id, q.data]));
+  const columnsRaw = load('columns');
+  const columnTitles = new Map(columnsRaw.map((c) => [c.id, String(c.data.title ?? c.id)]));
+  const items: Item[] = [];
+
+  for (const e of load('explanations')) {
+    const q = questions.get(e.id);
+    if (!q) continue;
+    const img = q.image ? (images as Record<string, { src: string; w: number; h: number }>)[q.image] : undefined;
+    items.push({
+      type: 'q',
+      id: e.id,
+      field: String(e.data.field ?? q.field ?? ''),
+      label: questionLabel(q),
+      image: img ?? null,
+      formula: renderInline(String(e.data.formula ?? '')),
+      hook: renderInline(String(e.data.hook ?? '')),
+      body: render(e.body),
+      answer: formatAnswer(q.answer ?? e.data.answer),
+      review: e.data.status === 'needs_review',
+      columns: ((e.data.columns ?? []) as string[])
+        .filter((c) => columnTitles.has(c))
+        .map((c) => ({ id: c, title: columnTitles.get(c)! })),
+    });
+  }
+
+  const withExplanation = new Set(items.map((i) => i.id));
+  for (const c of columnsRaw) {
+    const posts = c.body
+      .split(/^---\s*$/m)
+      .map((p) => p.trim())
+      .filter(Boolean)
+      .map(render);
+    items.push({
+      type: 'c',
+      id: c.id,
+      field: String(c.data.field ?? ''),
+      title: String(c.data.title ?? c.id),
+      posts,
+      related: ((c.data.related ?? []) as string[])
+        .filter((r) => withExplanation.has(r))
+        .map((r) => ({ id: r, label: questionLabel(questions.get(r)!) })),
+    });
+  }
+  return items;
+}

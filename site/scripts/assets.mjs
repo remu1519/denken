@@ -1,0 +1,44 @@
+// content/assets の PNG を WebP に変換して public/assets に置き、寸法を src/generated/images.json に書く。
+// 変換済みで元より新しいファイルは飛ばす。
+import { mkdir, readdir, stat, writeFile, rm } from 'node:fs/promises';
+import path from 'node:path';
+import sharp from 'sharp';
+
+const contentDir = path.resolve(process.env.CONTENT_DIR ?? '../content');
+const srcDir = path.join(contentDir, 'assets');
+const outDir = path.resolve('public/assets');
+const manifestPath = path.resolve('src/generated/images.json');
+
+await mkdir(outDir, { recursive: true });
+await mkdir(path.dirname(manifestPath), { recursive: true });
+
+let files = [];
+try {
+  files = (await readdir(srcDir)).filter((f) => /\.(png|jpe?g)$/i.test(f));
+} catch {
+  // assets がまだない
+}
+
+const manifest = {};
+const keep = new Set();
+let converted = 0;
+for (const f of files) {
+  const name = f.replace(/\.[^.]+$/, '');
+  const src = path.join(srcDir, f);
+  const out = path.join(outDir, `${name}.webp`);
+  keep.add(`${name}.webp`);
+  const [s, o] = await Promise.all([stat(src), stat(out).catch(() => null)]);
+  if (!o || o.mtimeMs < s.mtimeMs) {
+    await sharp(src).webp({ quality: 82 }).toFile(out);
+    converted++;
+  }
+  const meta = await sharp(out).metadata();
+  manifest[`assets/${f}`] = { src: `assets/${name}.webp`, w: meta.width, h: meta.height };
+}
+
+for (const f of await readdir(outDir)) {
+  if (!keep.has(f)) await rm(path.join(outDir, f));
+}
+
+await writeFile(manifestPath, JSON.stringify(manifest, null, 1));
+console.log(`assets: ${files.length} 枚 (変換 ${converted}) from ${srcDir}`);

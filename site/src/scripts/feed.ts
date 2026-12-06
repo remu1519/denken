@@ -1,0 +1,260 @@
+// フィードの描画と、既読・お気に入り・絞り込み・詳細表示。
+// データはビルド時に埋め込んだ JSON。通信は画像の読み込みだけ。
+
+type QuestionItem = {
+  type: 'q'; id: string; field: string; label: string;
+  image: { src: string; w: number; h: number } | null;
+  formula: string; hook: string; body: string; answer: string; review: boolean;
+  columns: { id: string; title: string }[];
+};
+type ColumnItem = {
+  type: 'c'; id: string; field: string; title: string; posts: string[];
+  related: { id: string; label: string }[];
+};
+type Item = QuestionItem | ColumnItem;
+
+const BATCH = 12;
+const READ_DELAY_MS = 1500;
+const COLUMN_PREVIEW = 2;
+
+const items: Item[] = JSON.parse(document.getElementById('feed-data')!.textContent || '[]');
+const byId = new Map(items.map((i) => [i.id, i]));
+
+const $feed = document.getElementById('feed')!;
+const $sentinel = document.getElementById('sentinel')!;
+const $end = document.getElementById('end')!;
+const $count = document.getElementById('count')!;
+const $sheet = document.getElementById('sheet')!;
+const $sheetBody = document.getElementById('sheet-body')!;
+
+// ---------------------------------------------------------------- 保存
+
+function loadSet(key: string): Set<string> {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(key) || '[]'));
+  } catch {
+    return new Set();
+  }
+}
+function saveSet(key: string, s: Set<string>) {
+  localStorage.setItem(key, JSON.stringify([...s]));
+}
+const read = loadSet('denken.read');
+const fav = loadSet('denken.fav');
+
+function markRead(id: string) {
+  if (read.has(id)) return;
+  read.add(id);
+  saveSet('denken.read', read);
+  document.querySelectorAll(`[data-id="${CSS.escape(id)}"]`).forEach((el) => el.classList.add('is-read'));
+  updateCount();
+}
+
+function toggleFav(id: string) {
+  if (fav.has(id)) fav.delete(id);
+  else fav.add(id);
+  saveSet('denken.fav', fav);
+  document.querySelectorAll<HTMLButtonElement>(`[data-id="${CSS.escape(id)}"] [data-act="fav"]`).forEach((b) => {
+    b.setAttribute('aria-pressed', String(fav.has(id)));
+    b.textContent = fav.has(id) ? '★' : '☆';
+  });
+}
+
+// ---------------------------------------------------------------- 並び
+
+let filter = 'all';
+let order: Item[] = [];
+let cursor = 0;
+
+function shuffle<T>(a: T[]): T[] {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function matches(i: Item): boolean {
+  if (filter === 'all') return true;
+  if (filter === 'fav') return fav.has(i.id);
+  return i.field === filter;
+}
+
+function rebuild() {
+  const pool = items.filter(matches);
+  order = [...shuffle(pool.filter((i) => !read.has(i.id))), ...shuffle(pool.filter((i) => read.has(i.id)))];
+  cursor = 0;
+  $feed.replaceChildren();
+  $end.hidden = true;
+  updateCount();
+  more();
+}
+
+function more() {
+  const frag = document.createDocumentFragment();
+  for (const item of order.slice(cursor, cursor + BATCH)) {
+    const el = cardElement(item, false);
+    frag.append(el);
+    readObserver.observe(el);
+  }
+  cursor = Math.min(cursor + BATCH, order.length);
+  $feed.append(frag);
+  $end.hidden = cursor < order.length || order.length === 0;
+}
+
+function updateCount() {
+  const pool = items.filter(matches);
+  const unread = pool.filter((i) => !read.has(i.id)).length;
+  $count.textContent = `未読 ${unread} / ${pool.length}`;
+}
+
+// ---------------------------------------------------------------- カード
+
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+function cardElement(item: Item, expanded: boolean): HTMLElement {
+  const el = document.createElement('article');
+  el.className = `card card-${item.type}${read.has(item.id) ? ' is-read' : ''}${expanded ? ' is-open' : ''}`;
+  el.dataset.id = item.id;
+  el.innerHTML = item.type === 'q' ? questionHtml(item) : columnHtml(item);
+  return el;
+}
+
+function actions(item: Item, primary: string): string {
+  const on = fav.has(item.id);
+  return `<footer class="actions">${primary}<button class="btn-icon fav" data-act="fav" aria-pressed="${on}" aria-label="お気に入り">${on ? '★' : '☆'}</button></footer>`;
+}
+
+function questionHtml(q: QuestionItem): string {
+  const img = q.image
+    ? `<img class="qimg" src="${esc(q.image.src)}" width="${q.image.w}" height="${q.image.h}" loading="lazy" decoding="async" alt="${esc(q.label)} の問題">`
+    : '';
+  const cols = q.columns.length
+    ? `<p class="links">関連コラム ${q.columns.map((c) => `<a href="#/c/${esc(c.id)}">${esc(c.title)}</a>`).join(' ')}</p>`
+    : '';
+  return `
+    <header class="meta"><span class="tag">${esc(q.field)}</span><a class="label" href="#/q/${esc(q.id)}">${esc(q.label)}</a>${q.review ? '<span class="badge">要確認</span>' : ''}</header>
+    <p class="formula"><span class="lbl">公式</span>${q.formula}</p>
+    <p class="hook"><span class="lbl">着眼点</span>${q.hook}</p>
+    ${img}
+    <div class="more">
+      <div class="prose">${q.body}</div>
+      <p class="answer">答え <strong>${esc(q.answer)}</strong></p>
+      ${cols}
+    </div>
+    ${actions(q, '<button class="btn" data-act="toggle"><span class="when-closed">解き方と答え</span><span class="when-open">閉じる</span></button>')}`;
+}
+
+function columnHtml(c: ColumnItem): string {
+  const posts = c.posts
+    .map((p, i) => `<li class="post${i >= COLUMN_PREVIEW ? ' extra' : ''}"><div class="prose">${p}</div><span class="pno">${i + 1}/${c.posts.length}</span></li>`)
+    .join('');
+  const rel = c.related.length
+    ? `<p class="links">この話が出る過去問 ${c.related.map((r) => `<a href="#/q/${esc(r.id)}">${esc(r.label)}</a>`).join(' ')}</p>`
+    : '';
+  const button =
+    c.posts.length > COLUMN_PREVIEW
+      ? `<button class="btn" data-act="toggle"><span class="when-closed">スレッドを読む（全${c.posts.length}件）</span><span class="when-open">閉じる</span></button>`
+      : '<span></span>';
+  return `
+    <header class="meta"><span class="tag">${esc(c.field)}</span><a class="label" href="#/c/${esc(c.id)}">コラム</a></header>
+    <h2 class="ctitle">${esc(c.title)}</h2>
+    <ol class="thread">${posts}</ol>
+    <div class="more">${rel}</div>
+    ${actions(c, button)}`;
+}
+
+// ---------------------------------------------------------------- 既読判定
+// カードの6割以上が画面に1.5秒とどまったら既読にする
+
+const timers = new Map<Element, number>();
+const readObserver = new IntersectionObserver(
+  (entries) => {
+    for (const e of entries) {
+      const id = (e.target as HTMLElement).dataset.id!;
+      if (e.isIntersecting) {
+        if (!timers.has(e.target)) timers.set(e.target, window.setTimeout(() => markRead(id), READ_DELAY_MS));
+      } else {
+        clearTimeout(timers.get(e.target));
+        timers.delete(e.target);
+      }
+    }
+  },
+  { threshold: 0.6 },
+);
+
+new IntersectionObserver(
+  (entries) => {
+    if (entries.some((e) => e.isIntersecting) && cursor < order.length) more();
+  },
+  { rootMargin: '800px 0px' },
+).observe($sentinel);
+
+// ---------------------------------------------------------------- 詳細シート
+// #/q/<id> と #/c/<id> で1件を開いたまま表示する。戻るで閉じる
+
+let sheetDepth = 0;
+
+function route() {
+  const m = location.hash.match(/^#\/([qc])\/(.+)$/);
+  const item = m ? byId.get(decodeURIComponent(m[2])) : undefined;
+  if (!item) {
+    sheetDepth = 0;
+    $sheet.hidden = true;
+    document.body.classList.remove('no-scroll');
+    return;
+  }
+  sheetDepth++;
+  $sheetBody.replaceChildren(cardElement(item, true));
+  $sheet.hidden = false;
+  $sheet.scrollTop = 0;
+  document.body.classList.add('no-scroll');
+  markRead(item.id);
+}
+
+function closeSheet() {
+  if (sheetDepth > 0 && history.length > 1) history.go(-sheetDepth);
+  else {
+    history.replaceState(null, '', location.pathname + location.search);
+    route();
+  }
+}
+
+window.addEventListener('hashchange', route);
+
+// ---------------------------------------------------------------- 操作
+
+document.addEventListener('click', (ev) => {
+  const t = ev.target as HTMLElement;
+  if (t.closest('a')) return;
+
+  const chip = t.closest<HTMLButtonElement>('[data-filter]');
+  if (chip) {
+    filter = chip.dataset.filter!;
+    document.querySelectorAll('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    window.scrollTo({ top: 0 });
+    rebuild();
+    return;
+  }
+
+  const act = t.closest<HTMLElement>('[data-act]')?.dataset.act;
+  const card = t.closest<HTMLElement>('.card');
+  if (act === 'close') return closeSheet();
+  if (act === 'reshuffle') {
+    window.scrollTo({ top: 0 });
+    return rebuild();
+  }
+  if (!card) return;
+  const id = card.dataset.id!;
+  if (act === 'fav') return toggleFav(id);
+  if (act === 'toggle' || (!act && !card.closest('.sheet'))) {
+    // カードのどこをタップしても開閉する。文字を選択中なら何もしない
+    if (!act && getSelection()?.toString()) return;
+    const open = card.classList.toggle('is-open');
+    if (open) markRead(id);
+    else if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' });
+  }
+});
+
+rebuild();
+route();
