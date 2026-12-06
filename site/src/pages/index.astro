@@ -109,9 +109,9 @@ const tabs = [
     <div id="lightbox" class="lightbox" hidden>
       <button class="btn-icon lb-close" data-act="lb-close" aria-label="閉じる">×</button>
       <div class="lb-scroll" id="lb-scroll">
-        <img id="lb-img" alt="" />
+        <img id="lb-img" alt="" draggable="false" />
       </div>
-      <p class="lb-hint">タップで拡大と縮小</p>
+      <p class="lb-hint">タップで拡大、上下に引いて閉じる</p>
     </div>
 
     <script type="application/json" id="feed-data" set:html={JSON.stringify(items).replace(/</g, '\\u003c')} />

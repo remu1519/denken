@@ -257,6 +257,8 @@ function openLightbox(src: string, alt: string) {
 
 function hideLightbox() {
   $lightbox.hidden = true;
+  drag = null;
+  setDrag(0, false);
   $lbImg.removeAttribute('src');
   if ($sheet.hidden) document.body.classList.remove('no-scroll');
 }
@@ -265,7 +267,62 @@ window.addEventListener('popstate', () => {
   if (!$lightbox.hidden) hideLightbox();
 });
 
+// 拡大していないときは、画像が指について上下に動き、遠くまで引くかはじくと閉じる
+const DISMISS_PX = 120;
+const DISMISS_SPEED = 0.6; // px/ms
+let drag: { id: number; y0: number; t0: number; dy: number; lastY: number; lastT: number; v: number } | null = null;
+let suppressClick = false;
+
+function setDrag(dy: number, animate: boolean) {
+  const fade = Math.max(0, 1 - Math.abs(dy) / 400);
+  $lbImg.style.transition = animate ? 'transform 0.2s ease-out' : 'none';
+  $lightbox.style.transition = animate ? 'background-color 0.2s ease-out' : 'none';
+  $lbImg.style.transform = dy ? `translateY(${dy}px)` : '';
+  $lightbox.style.backgroundColor = dy ? `rgb(0 0 0 / ${fade})` : '';
+  $lightbox.classList.toggle('is-dragging', dy !== 0);
+}
+
+$lbScroll.addEventListener('pointerdown', (ev) => {
+  if ($lightbox.classList.contains('is-zoom') || !ev.isPrimary) return;
+  $lbScroll.setPointerCapture(ev.pointerId);
+  drag = { id: ev.pointerId, y0: ev.clientY, t0: ev.timeStamp, dy: 0, lastY: ev.clientY, lastT: ev.timeStamp, v: 0 };
+});
+
+$lbScroll.addEventListener('pointermove', (ev) => {
+  if (!drag || ev.pointerId !== drag.id) return;
+  drag.dy = ev.clientY - drag.y0;
+  const dt = ev.timeStamp - drag.lastT;
+  if (dt > 0) drag.v = (ev.clientY - drag.lastY) / dt;
+  drag.lastY = ev.clientY;
+  drag.lastT = ev.timeStamp;
+  if (Math.abs(drag.dy) > 8) setDrag(drag.dy, false);
+});
+
+function endDrag(ev: PointerEvent) {
+  if (!drag || ev.pointerId !== drag.id) return;
+  const { dy, v } = drag;
+  drag = null;
+  if (Math.abs(dy) <= 8) return setDrag(0, false);
+  suppressClick = true;
+  const fling = Math.abs(v) > DISMISS_SPEED && Math.sign(v) === Math.sign(dy);
+  if (ev.type === 'pointerup' && (Math.abs(dy) > DISMISS_PX || fling)) {
+    // 引いた向きへそのまま画面の外まで流してから閉じる
+    setDrag(Math.sign(dy) * window.innerHeight, true);
+    setTimeout(() => history.back(), 180);
+  } else {
+    setDrag(0, true);
+  }
+}
+$lbScroll.addEventListener('pointerup', endDrag);
+// マウスで引いたときに画像のドラッグ＆ドロップが始まらないようにする
+$lbImg.addEventListener('dragstart', (ev) => ev.preventDefault());
+$lbScroll.addEventListener('pointercancel', endDrag);
+
 $lbScroll.addEventListener('click', (ev) => {
+  if (suppressClick) {
+    suppressClick = false;
+    return;
+  }
   // タップした位置を中心に拡大する
   const zoomed = $lightbox.classList.toggle('is-zoom');
   if (zoomed) {
