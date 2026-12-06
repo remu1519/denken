@@ -1,6 +1,6 @@
 // content/assets の PNG を WebP に変換して public/assets に置き、寸法を src/generated/images.json に書く。
 // 変換済みで元より新しいファイルは飛ばす。
-import { mkdir, readdir, stat, writeFile, rm } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, stat, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
@@ -44,5 +44,21 @@ for (const f of await readdir(outDir)) {
   if (!keep.has(f)) await rm(path.join(outDir, f));
 }
 
+// 解説とコラムの図 (SVG) はそのまま public/figures に写す
+const figSrc = path.join(contentDir, 'figures');
+const figOut = path.join(siteDir, 'public/figures');
+await rm(figOut, { recursive: true, force: true });
+await mkdir(figOut, { recursive: true });
+let figs = 0;
+try {
+  for (const f of await readdir(figSrc)) {
+    if (!f.endsWith('.svg')) continue;
+    await copyFile(path.join(figSrc, f), path.join(figOut, f));
+    figs++;
+  }
+} catch {
+  // figures がまだない
+}
+
 await writeFile(manifestPath, JSON.stringify(manifest, null, 1));
-console.log(`assets: ${files.length} 枚 (変換 ${converted}) from ${srcDir}`);
+console.log(`assets: ${files.length} 枚 (変換 ${converted}) / 図 ${figs} 枚 from ${contentDir}`);

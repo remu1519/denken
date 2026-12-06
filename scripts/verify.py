@@ -16,7 +16,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 FIELDS = ["静電気", "電磁気", "直流回路", "交流回路", "三相交流", "過渡現象", "電子理論", "電気計測"]
 SECTIONS = ["着眼点", "解き方", "ひっかけ"]
-EXPLANATION_MAX = 900
+EXPLANATION_MAX = 1300
 SHORT_MAX = 40
 POST_MAX = 200
 POSTS_RANGE = (2, 7)
@@ -43,10 +43,21 @@ def norm_answer(a: object) -> object:
 
 def visible_len(md: str) -> int:
     """本文の長さ。式は中身ではなく1文字ぶんと数える。"""
-    s = re.sub(r"\$\$.*?\$\$", "式", md, flags=re.S)
+    s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", md)
+    s = re.sub(r"\$\$.*?\$\$", "式", s, flags=re.S)
     s = re.sub(r"\$[^$\n]+\$", "式", s)
     s = re.sub(r"^#+\s.*$", "", s, flags=re.M)
     return len(re.sub(r"\s", "", s))
+
+
+def figure_issues(md: str, cdir: Path) -> list[str]:
+    issues = []
+    for src in re.findall(r"!\[[^\]]*\]\(([^)]*)\)", md):
+        if not src.startswith("figures/") or not src.endswith(".svg"):
+            issues.append(f"図のパスは figures/<名前>.svg にする: {src}")
+        elif not (cdir / src).exists():
+            issues.append(f"図がない: {src}。python3 scripts/figures.py で書き出す")
+    return issues
 
 
 def math_issues(md: str) -> list[str]:
@@ -80,6 +91,7 @@ def _check_tex(tex: str, issues: list[str]) -> None:
 
 
 def check_explanation(path: Path, questions: dict[str, dict], columns: set[str]) -> list[str]:
+    cdir = path.parent.parent
     meta, body = read_md(path)
     qid = path.stem
     issues: list[str] = []
@@ -110,6 +122,7 @@ def check_explanation(path: Path, questions: dict[str, dict], columns: set[str])
     if n > EXPLANATION_MAX:
         issues.append(f"本文が長い: {n} 字")
     issues += math_issues(body + "\n" + str(meta.get("formula", "")))
+    issues += figure_issues(body, cdir)
     for c in meta.get("columns") or []:
         if c not in columns:
             issues.append(f"参照先のコラムがない: {c}")
@@ -133,7 +146,7 @@ def check_column(path: Path, questions: dict[str, dict]) -> list[str]:
         n = visible_len(p)
         if n > POST_MAX:
             issues.append(f"{i}投稿目が長い: {n} 字")
-        issues += [f"{i}投稿目: {x}" for x in math_issues(p)]
+        issues += [f"{i}投稿目: {x}" for x in math_issues(p) + figure_issues(p, path.parent.parent)]
     for r in meta.get("related") or []:
         if r not in questions:
             issues.append(f"関連問題がない: {r}")

@@ -26,6 +26,10 @@ const $end = document.getElementById('end')!;
 const $count = document.getElementById('count')!;
 const $sheet = document.getElementById('sheet')!;
 const $sheetBody = document.getElementById('sheet-body')!;
+const $lightbox = document.getElementById('lightbox')!;
+const $lbScroll = document.getElementById('lb-scroll')!;
+const $lbImg = document.getElementById('lb-img') as HTMLImageElement;
+const $endText = document.getElementById('end-text')!;
 
 // ---------------------------------------------------------------- 保存
 
@@ -62,6 +66,7 @@ function toggleFav(id: string) {
 
 // ---------------------------------------------------------------- 並び
 
+let type: 'all' | 'q' | 'c' = 'all';
 let filter = 'all';
 let order: Item[] = [];
 let cursor = 0;
@@ -75,6 +80,7 @@ function shuffle<T>(a: T[]): T[] {
 }
 
 function matches(i: Item): boolean {
+  if (type !== 'all' && i.type !== type) return false;
   if (filter === 'all') return true;
   if (filter === 'fav') return fav.has(i.id);
   return i.field === filter;
@@ -99,7 +105,8 @@ function more() {
   }
   cursor = Math.min(cursor + BATCH, order.length);
   $feed.append(frag);
-  $end.hidden = cursor < order.length || order.length === 0;
+  $end.hidden = cursor < order.length;
+  $endText.textContent = order.length ? 'ひととおり読みました' : '該当するものがありません';
 }
 
 function updateCount() {
@@ -127,7 +134,7 @@ function actions(item: Item, primary: string): string {
 
 function questionHtml(q: QuestionItem): string {
   const img = q.image
-    ? `<img class="qimg" src="${esc(q.image.src)}" width="${q.image.w}" height="${q.image.h}" loading="lazy" decoding="async" alt="${esc(q.label)} の問題">`
+    ? `<img class="qimg" data-act="zoom" src="${esc(q.image.src)}" width="${q.image.w}" height="${q.image.h}" loading="lazy" decoding="async" alt="${esc(q.label)} の問題">`
     : '';
   const cols = q.columns.length
     ? `<p class="links">関連コラム ${q.columns.map((c) => `<a href="#/c/${esc(c.id)}">${esc(c.title)}</a>`).join(' ')}</p>`
@@ -222,16 +229,64 @@ function closeSheet() {
 
 window.addEventListener('hashchange', route);
 
+// ---------------------------------------------------------------- 画像の拡大
+// 戻る操作でも閉じられるよう、開くときに履歴を1つ積む
+
+function openLightbox(src: string, alt: string) {
+  $lbImg.src = src;
+  $lbImg.alt = alt;
+  $lightbox.classList.remove('is-zoom');
+  $lightbox.hidden = false;
+  $lbScroll.scrollTo(0, 0);
+  document.body.classList.add('no-scroll');
+  history.pushState({ lightbox: true }, '');
+}
+
+function hideLightbox() {
+  $lightbox.hidden = true;
+  $lbImg.removeAttribute('src');
+  if ($sheet.hidden) document.body.classList.remove('no-scroll');
+}
+
+window.addEventListener('popstate', () => {
+  if (!$lightbox.hidden) hideLightbox();
+});
+
+$lbScroll.addEventListener('click', (ev) => {
+  // タップした位置を中心に拡大する
+  const zoomed = $lightbox.classList.toggle('is-zoom');
+  if (zoomed) {
+    const r = $lbImg.getBoundingClientRect();
+    const fx = (ev.clientX - r.left) / r.width;
+    const fy = (ev.clientY - r.top) / r.height;
+    requestAnimationFrame(() => {
+      $lbScroll.scrollTo(
+        $lbImg.clientWidth * fx - $lbScroll.clientWidth / 2,
+        $lbImg.clientHeight * fy - $lbScroll.clientHeight / 2,
+      );
+    });
+  }
+});
+
 // ---------------------------------------------------------------- 操作
 
 document.addEventListener('click', (ev) => {
   const t = ev.target as HTMLElement;
   if (t.closest('a')) return;
 
+  const typeBtn = t.closest<HTMLButtonElement>('[data-type]');
+  if (typeBtn) {
+    type = typeBtn.dataset.type as typeof type;
+    document.querySelectorAll('[data-type]').forEach((c) => c.setAttribute('aria-pressed', String((c as HTMLElement).dataset.type === type)));
+    window.scrollTo({ top: 0 });
+    rebuild();
+    return;
+  }
+
   const chip = t.closest<HTMLButtonElement>('[data-filter]');
   if (chip) {
     filter = chip.dataset.filter!;
-    document.querySelectorAll('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    document.querySelectorAll('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String((c as HTMLElement).dataset.filter === filter)));
     window.scrollTo({ top: 0 });
     rebuild();
     return;
@@ -239,6 +294,11 @@ document.addEventListener('click', (ev) => {
 
   const act = t.closest<HTMLElement>('[data-act]')?.dataset.act;
   const card = t.closest<HTMLElement>('.card');
+  if (act === 'zoom') {
+    const img = t.closest('img') as HTMLImageElement;
+    return openLightbox(img.currentSrc || img.src, img.alt);
+  }
+  if (act === 'lb-close') return history.back();
   if (act === 'close') return closeSheet();
   if (act === 'reshuffle') {
     window.scrollTo({ top: 0 });

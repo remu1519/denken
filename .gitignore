@@ -6,3 +6,4 @@ site/public/assets/
 __pycache__/
 .DS_Store
 site/src/generated/
+site/public/figures/

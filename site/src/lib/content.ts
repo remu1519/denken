@@ -50,7 +50,8 @@ const md = unified()
   .use(rehypeStringify);
 
 function render(src: string): string {
-  return String(md.processSync(src));
+  // 本文中の図はタップで拡大できるようにし、遅延読み込みにする
+  return String(md.processSync(src)).replace(/<img /g, '<img class="fig" data-act="zoom" loading="lazy" decoding="async" ');
 }
 
 function renderInline(src: string): string {

@@ -30,15 +30,59 @@
 html { -webkit-text-size-adjust: 100%; }
 
 body {
-  margin: 0 auto;
-  max-width: 600px;
+  margin: 0;
   min-height: 100dvh;
   background: var(--bg);
   color: var(--fg);
   font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
-  border-inline: 1px solid var(--line);
   -webkit-tap-highlight-color: transparent;
 }
+
+/* ---------------------------------------------------------------- レイアウト
+   スマホは 600px の1カラム。広い画面では X のように左メニューを出す */
+
+.layout { max-width: 600px; margin: 0 auto; }
+.main { min-height: 100dvh; border-inline: 1px solid var(--line); }
+.side { display: none; }
+
+@media (min-width: 900px) {
+  .layout {
+    max-width: 880px;
+    display: grid;
+    grid-template-columns: 260px 600px;
+    gap: 0 20px;
+  }
+  .side { display: block; }
+}
+
+.side-inner {
+  position: sticky;
+  top: 0;
+  padding: 16px 12px;
+  max-height: 100dvh;
+  overflow-y: auto;
+}
+
+.brand { margin: 4px 12px 16px; font-size: 22px; font-weight: 800; }
+
+.side-item, .side-field {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  border-radius: 999px;
+}
+.side-item { padding: 10px 14px; font-size: 19px; }
+.side-item:hover, .side-field:hover { background: var(--chip); }
+.side-item[aria-pressed="true"] { font-weight: 800; }
+.side-icon { display: inline-grid; place-items: center; width: 26px; font-size: 18px; }
+
+.side-head { margin: 20px 14px 6px; font-size: 13px; color: var(--sub); }
+.side-field { padding: 6px 14px; font-size: 15px; color: var(--sub); }
+.side-field[aria-pressed="true"] { color: var(--fg); font-weight: 700; }
 
 body.no-scroll { overflow: hidden; }
 
@@ -69,6 +113,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bar h1 { margin: 0; font-size: 19px; font-weight: 800; }
 
 .count { color: var(--sub); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.tabs { display: flex; border-bottom: 1px solid var(--line); }
+.tab {
+  flex: 1;
+  border: 0;
+  background: none;
+  padding: 12px 0 0;
+  font-size: 15px;
+  color: var(--sub);
+}
+.tab span { display: inline-block; padding-bottom: 10px; border-bottom: 4px solid transparent; }
+.tab[aria-pressed="true"] { color: var(--fg); font-weight: 700; }
+.tab[aria-pressed="true"] span { border-color: var(--accent); }
 
 .chips {
   display: flex;
@@ -136,6 +193,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 12px;
   font-weight: 400;
   color: var(--sub);
+}
+
+.qimg, .fig { cursor: zoom-in; }
+
+.prose .fig {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 10px auto;
+  filter: var(--img-filter);
 }
 
 .qimg {
@@ -267,3 +334,58 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-bottom: 1px solid var(--line);
 }
 .sheet-bar .btn-icon { color: var(--fg); }
+
+/* ---------------------------------------------------------------- 画像の拡大表示 */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #000;
+}
+.lightbox[hidden] { display: none; }
+
+.lb-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  cursor: zoom-in;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.lb-scroll img {
+  display: block;
+  width: 100%;
+  max-width: 1100px;
+  height: auto;
+  background: #fff;
+}
+.lightbox.is-zoom .lb-scroll { place-items: start; cursor: zoom-out; }
+.lightbox.is-zoom .lb-scroll img { width: 250%; max-width: none; }
+
+.lb-close {
+  position: absolute;
+  z-index: 1;
+  top: calc(8px + env(safe-area-inset-top));
+  right: 8px;
+  color: #fff;
+  background: rgb(0 0 0 / 0.5);
+  font-size: 26px;
+}
+.lb-hint {
+  position: absolute;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: #aaa;
+  pointer-events: none;
+}
+
+/* PC では左メニューが切り替えを受け持つので、上部のタブと絞り込みは隠す。上の規則より後に置く */
+@media (min-width: 900px) {
+  .tabs, .chips { display: none; }
+  .bar h1 { visibility: hidden; }
+}

@@ -50,7 +50,7 @@ for id in "${ids[@]}"; do
   if claude -p "denken-content スキルに従って、問題 $id の解説ファイルを書き、コラムを検討してください。作業が終わったら作ったファイルのパスだけを出力してください。" \
       "${model_args[@]}" \
       --permission-mode acceptEdits \
-      --allowedTools "Read" "Write" "Edit" "Glob" "Grep" "Skill" \
+      --allowedTools "Read" "Write" "Edit" "Glob" "Grep" "Skill" "Bash(python3 scripts/figures.py:*)" \
       >>"work/generate.log" 2>&1 \
      && [ -f "content/explanations/$id.md" ]; then
     done_count=$((done_count + 1))
@@ -59,5 +59,8 @@ for id in "${ids[@]}"; do
     fail_count=$((fail_count + 1))
   fi
 done
+
+# スキルの中で書き出し損ねた図があれば、ここでまとめて書き出す
+python3 scripts/figures.py || true
 
 echo "generate: 生成 $done_count / 失敗 $fail_count"

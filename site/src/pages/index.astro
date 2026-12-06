@@ -6,6 +6,11 @@ import { loadItems, FIELDS } from '../lib/content';
 const items = loadItems();
 const present = new Set(items.map((i) => i.field));
 const fields = FIELDS.filter((f) => present.has(f));
+const tabs = [
+  { type: 'all', label: 'すべて', icon: '≡' },
+  { type: 'q', label: '過去問', icon: '問' },
+  { type: 'c', label: 'コラム', icon: '読' },
+];
 ---
 <!doctype html>
 <html lang="ja">
@@ -18,35 +23,74 @@ const fields = FIELDS.filter((f) => present.has(f));
     <title>電験 理論フィード</title>
   </head>
   <body>
-    <header class="top">
-      <div class="bar">
-        <h1>電験 理論</h1>
-        <span class="count" id="count"></span>
-      </div>
-      <nav class="chips" id="chips" aria-label="絞り込み">
-        <button class="chip" data-filter="all" aria-pressed="true">すべて</button>
-        <button class="chip" data-filter="fav" aria-pressed="false">★ お気に入り</button>
-        {fields.map((f) => (
-          <button class="chip" data-filter={f} aria-pressed="false">{f}</button>
-        ))}
-      </nav>
-    </header>
+    <div class="layout">
+      <!-- PC では左メニュー。スマホでは隠れて、上部のタブと絞り込みが代わりになる -->
+      <aside class="side" aria-label="メニュー">
+        <div class="side-inner">
+          <p class="brand">電験 理論</p>
+          <nav class="side-nav">
+            {tabs.map((t) => (
+              <button class="side-item" data-type={t.type} aria-pressed={t.type === 'all' ? 'true' : 'false'}>
+                <span class="side-icon">{t.icon}</span>{t.label}
+              </button>
+            ))}
+            <button class="side-item" data-filter="fav" aria-pressed="false"><span class="side-icon">★</span>お気に入り</button>
+          </nav>
+          <p class="side-head">分野</p>
+          <nav class="side-fields">
+            <button class="side-field" data-filter="all" aria-pressed="true">すべての分野</button>
+            {fields.map((f) => (
+              <button class="side-field" data-filter={f} aria-pressed="false">{f}</button>
+            ))}
+          </nav>
+        </div>
+      </aside>
 
-    <main id="feed" class="feed" aria-live="polite"></main>
-    <div id="sentinel" class="sentinel"></div>
-    <div id="end" class="end" hidden>
-      <p>ひととおり読みました</p>
-      <button class="btn" data-act="reshuffle">もう一周</button>
+      <div class="main">
+        <header class="top">
+          <div class="bar">
+            <h1>電験 理論</h1>
+            <span class="count" id="count"></span>
+          </div>
+          <nav class="tabs" aria-label="種類">
+            {tabs.map((t) => (
+              <button class="tab" data-type={t.type} aria-pressed={t.type === 'all' ? 'true' : 'false'}>
+                <span>{t.label}</span>
+              </button>
+            ))}
+          </nav>
+          <nav class="chips" id="chips" aria-label="絞り込み">
+            <button class="chip" data-filter="all" aria-pressed="true">すべての分野</button>
+            <button class="chip" data-filter="fav" aria-pressed="false">★ お気に入り</button>
+            {fields.map((f) => (
+              <button class="chip" data-filter={f} aria-pressed="false">{f}</button>
+            ))}
+          </nav>
+        </header>
+
+        <main id="feed" class="feed" aria-live="polite"></main>
+        <div id="sentinel" class="sentinel"></div>
+        <div id="end" class="end" hidden>
+          <p id="end-text">ひととおり読みました</p>
+          <button class="btn" data-act="reshuffle">もう一周</button>
+        </div>
+      </div>
     </div>
-    {items.length === 0 && (
-      <p class="empty">まだ解説がありません。<code>make all</code> で生成してから <code>make site</code> でビルドします。</p>
-    )}
 
     <div id="sheet" class="sheet" hidden>
       <div class="sheet-bar">
         <button class="btn-icon" data-act="close" aria-label="閉じる">←</button>
       </div>
       <div id="sheet-body" class="sheet-body"></div>
+    </div>
+
+    <!-- 画像の拡大表示。タップで等倍と拡大を切り替え、ピンチでも拡大できる -->
+    <div id="lightbox" class="lightbox" hidden>
+      <button class="btn-icon lb-close" data-act="lb-close" aria-label="閉じる">×</button>
+      <div class="lb-scroll" id="lb-scroll">
+        <img id="lb-img" alt="" />
+      </div>
+      <p class="lb-hint">タップで拡大と縮小</p>
     </div>
 
     <script type="application/json" id="feed-data" set:html={JSON.stringify(items).replace(/</g, '\\u003c')} />
