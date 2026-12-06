@@ -18,6 +18,7 @@ FIELDS = ["静電気", "電磁気", "直流回路", "交流回路", "三相交�
 SECTIONS = ["着眼点", "解き方", "ひっかけ"]
 EXPLANATION_MAX = 1300
 SHORT_MAX = 40
+GIST_MAX = 130
 POST_MAX = 200
 POSTS_RANGE = (2, 7)
 FM_RE = re.compile(r"^---\n(.*?)\n---\n?(.*)$", re.S)
@@ -115,6 +116,16 @@ def check_explanation(path: Path, questions: dict[str, dict], columns: set[str])
             issues.append(f"{key} が空")
         elif visible_len(str(v)) > SHORT_MAX:
             issues.append(f"{key} が {SHORT_MAX} 字を超える")
+    gist = str(meta.get("gist") or "").strip()
+    if not gist:
+        issues.append("gist が空")
+    else:
+        if "$" in gist:
+            issues.append("gist に数式がある")
+        if visible_len(gist) > GIST_MAX:
+            issues.append(f"gist が {GIST_MAX} 字を超える")
+        if len(gist.splitlines()) > 3:
+            issues.append("gist が3行を超える")
     heads = re.findall(r"^##\s+(.+?)\s*$", body, flags=re.M)
     if heads[:3] != SECTIONS:
         issues.append(f"見出しが 着眼点/解き方/ひっかけ の順になっていない: {heads}")

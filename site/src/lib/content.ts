@@ -22,6 +22,7 @@ export type QuestionItem = {
   image: { src: string; w: number; h: number } | null;
   formula: string;
   hook: string;
+  gist: string[];
   body: string;
   answer: string;
   review: boolean;
@@ -115,6 +116,10 @@ export function loadItems(): Item[] {
       image: img ?? null,
       formula: renderInline(String(e.data.formula ?? '')),
       hook: renderInline(String(e.data.hook ?? '')),
+      gist: String(e.data.gist ?? '')
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean),
       body: render(e.body),
       answer: formatAnswer(q.answer ?? e.data.answer),
       review: e.data.status === 'needs_review',
@@ -123,6 +128,7 @@ export function loadItems(): Item[] {
         .map((c) => ({ id: c, title: columnTitles.get(c)! })),
       speech: [
         `${spokenLabel(q)}。${e.data.field ?? q.field ?? ''}。`,
+        String(e.data.gist ?? ''),
         `公式、${markdownToSpeech(String(e.data.formula ?? ''))}`,
         markdownToSpeech(e.body),
         `答えは、${answerSpeech(formatAnswer(q.answer ?? e.data.answer))}。`,

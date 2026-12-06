@@ -5,7 +5,7 @@ import { initPlayer, start as startSpeech, stop as stopSpeech, isCurrent, toggle
 type QuestionItem = {
   type: 'q'; id: string; field: string; label: string;
   image: { src: string; w: number; h: number } | null;
-  formula: string; hook: string; body: string; answer: string; review: boolean;
+  formula: string; hook: string; gist: string[]; body: string; answer: string; review: boolean;
   columns: { id: string; title: string }[];
   speech: string;
 };
@@ -149,12 +149,15 @@ function questionHtml(q: QuestionItem): string {
   const cols = q.columns.length
     ? `<p class="links">関連コラム ${q.columns.map((c) => `<a href="#/c/${esc(c.id)}">${esc(c.title)}</a>`).join(' ')}</p>`
     : '';
+  // ざっくりがあれば、閉じた状態ではそれを見せ、公式と着眼点は開いてから出す
+  const head = `<p class="formula"><span class="lbl">公式</span>${q.formula}</p><p class="hook"><span class="lbl">着眼点</span>${q.hook}</p>`;
+  const gist = `<p class="gist">${q.gist.map(esc).join('<br>')}</p>`;
   return `
     <header class="meta"><span class="tag">${esc(q.field)}</span><a class="label" href="#/q/${esc(q.id)}">${esc(q.label)}</a>${q.review ? '<span class="badge">要確認</span>' : ''}</header>
-    <p class="formula"><span class="lbl">公式</span>${q.formula}</p>
-    <p class="hook"><span class="lbl">着眼点</span>${q.hook}</p>
+    ${q.gist.length ? gist : head}
     ${img}
     <div class="more">
+      ${q.gist.length ? head : ''}
       <div class="prose">${q.body}</div>
       <p class="answer">答え <strong>${esc(q.answer)}</strong></p>
       ${cols}
