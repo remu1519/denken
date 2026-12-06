@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-06T09:47:22.146201</dc:date>
+    <dc:date>2026-12-06T09:47:29.288826</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -133,7 +133,7 @@ L 166.83257 111.890795
 L 167.135658 107.777327 
 L 167.193443 105.027934 
 L 167.193443 105.027934 
-" clip-path="url(#pf312f31176)" style="fill: none; stroke: #000000; stroke-width: 2.2; stroke-linecap: square"/>
+" clip-path="url(#pdf6c93c97d)" style="fill: none; stroke: #000000; stroke-width: 2.2; stroke-linecap: square"/>
    </g>
    <g id="line2d_2">
     <path d="M 159.01377 105.027934 
@@ -213,7 +213,7 @@ L 158.61626 110.422889
 L 158.940651 107.34688 
 L 159.01377 105.027934 
 L 159.01377 105.027934 
-" clip-path="url(#pf312f31176)" style="fill: none; stroke-dasharray: 4.81,2.08; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.3"/>
+" clip-path="url(#pdf6c93c97d)" style="fill: none; stroke-dasharray: 4.81,2.08; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.3"/>
    </g>
    <g id="line2d_3">
     <path d="M 148.497049 105.027934 
@@ -278,21 +278,21 @@ L 148.19701 108.191373
 L 148.43764 106.440659 
 L 148.497049 105.027934 
 L 148.497049 105.027934 
-" clip-path="url(#pf312f31176)" style="fill: none; stroke-dasharray: 1.3,2.145; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.3"/>
+" clip-path="url(#pdf6c93c97d)" style="fill: none; stroke-dasharray: 1.3,2.145; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.3"/>
    </g>
    <g id="line2d_4">
     <path d="M 183.552787 203.184 
 L 183.552787 3.6 
-" clip-path="url(#pf312f31176)" style="fill: none; stroke-dasharray: 8.32,2.08,1.3,2.08; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.3"/>
+" clip-path="url(#pdf6c93c97d)" style="fill: none; stroke-dasharray: 8.32,2.08,1.3,2.08; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.3"/>
    </g>
    <g id="line2d_5">
     <path d="M 3.6 105.027934 
 L 265.349508 105.027934 
-" clip-path="url(#pf312f31176)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pdf6c93c97d)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_6">
     <defs>
-     <path id="mf48ce9a18f" d="M 0 4 
+     <path id="mafde87e3e6" d="M 0 4 
 C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
 C 3.578535 2.078319 4 1.060812 4 0 
 C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
@@ -304,9 +304,9 @@ C -2.078319 3.578535 -1.060812 4 0 4
 z
 " style="stroke: #000000"/>
     </defs>
-    <g clip-path="url(#pf312f31176)">
-     <use xlink:href="#mf48ce9a18f" x="134.474754" y="105.027934" style="stroke: #000000"/>
-     <use xlink:href="#mf48ce9a18f" x="232.63082" y="105.027934" style="stroke: #000000"/>
+    <g clip-path="url(#pdf6c93c97d)">
+     <use xlink:href="#mafde87e3e6" x="134.474754" y="105.027934" style="stroke: #000000"/>
+     <use xlink:href="#mafde87e3e6" x="232.63082" y="105.027934" style="stroke: #000000"/>
     </g>
    </g>
    <g id="text_1">
@@ -1192,7 +1192,7 @@ z
    </g>
    <g id="text_6">
     <!-- B -->
-    <g transform="translate(130.189832 139.382557) scale(0.13 -0.13)">
+    <g transform="translate(131.825767 121.387279) scale(0.13 -0.13)">
      <defs>
       <path id="IPAPGothic-25" d="M 2688 2425 
 Q 3816 2225 3816 1338 
@@ -1256,7 +1256,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pf312f31176">
+  <clipPath id="pdf6c93c97d">
    <rect x="3.6" y="3.6" width="261.749508" height="199.584"/>
   </clipPath>
  </defs>
