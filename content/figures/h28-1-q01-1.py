@@ -1,0 +1,27 @@
+from figlib import plot, save
+import numpy as np
+
+fig, ax = plot(5.0, 4.0)
+th = np.linspace(0, 2 * np.pi, 300)
+ax.plot(-2 + 2 * np.cos(th), 2 * np.sin(th), color="black", lw=2.2)
+ax.axhline(0, color="black", lw=0.8)
+ax.axvline(0, color="black", lw=0.8)
+ax.plot([-1, 2], [0, 0], "o", color="black", ms=9)
+ax.text(-1, -0.45, "B  $-Q$", ha="center", fontsize=13)
+ax.text(2, -0.45, "A  $2Q$", ha="center", fontsize=13)
+# sample point on circle
+px, py = -2 + 2 * np.cos(np.radians(70)), 2 * np.sin(np.radians(70))
+ax.plot([px, -1], [py, 0], ls="--", color="black", lw=1.2)
+ax.plot([px, 2], [py, 0], ls="--", color="black", lw=1.2)
+ax.plot(px, py, "o", color="black", ms=6)
+ax.text(px - 0.55, py * 0.5, "$r_B$", fontsize=14)
+ax.text(0.9, 1.15, "$r_A = 2r_B$", fontsize=14)
+ax.plot([0, -4], [0, 0], "o", mfc="white", mec="black", ms=7)
+ax.text(0.12, 0.2, "O", fontsize=12)
+ax.text(-4.1, 0.25, "$-4d$", fontsize=12, ha="right")
+ax.text(-2, -2.6, "中心 $(-2d, 0)$  半径 $2d$", ha="center", fontsize=12)
+ax.set_xlim(-4.8, 3)
+ax.set_ylim(-2.9, 2.4)
+ax.set_aspect("equal")
+ax.axis("off")
+save(fig)

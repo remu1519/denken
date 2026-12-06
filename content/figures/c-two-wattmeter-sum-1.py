@@ -1,0 +1,25 @@
+from figlib import plot, save
+import numpy as np
+
+# 二電力計法の 2 台の指示を VI で割った値。φ > 60° で W2 が負になる
+fig, ax = plot(5.2, 3.4)
+p = np.linspace(0, 90, 300)
+r = np.deg2rad(p)
+w1 = np.cos(np.deg2rad(30) - r)
+w2 = np.cos(np.deg2rad(30) + r)
+ax.plot(p, w1, color="black", lw=1.4, ls="--")
+ax.plot(p, w2, color="black", lw=1.4, ls=":")
+ax.plot(p, w1 + w2, color="black", lw=2.4)
+ax.axhline(0, color="black", lw=0.8)
+ax.axvline(60, color="0.5", lw=0.8)
+ax.text(5, 1.0, "$W_1$", fontsize=13)
+ax.text(5, 0.62, "$W_2$", fontsize=13)
+ax.text(5, 1.82, "$W_1 + W_2$", fontsize=13)
+ax.text(32, -0.5, "60° を超えると\n$W_2$ が負", fontsize=11)
+ax.set_xlim(0, 90)
+ax.set_ylim(-0.6, 2.0)
+ax.set_xticks([0, 30, 60, 90])
+ax.set_xticklabels(["0°", "30°", "60°", "90°"])
+ax.set_yticks([])
+ax.set_xlabel("負荷の遅れ角 φ")
+save(fig)
