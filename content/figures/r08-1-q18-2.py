@@ -1,0 +1,15 @@
+from figlib import plot, save
+
+fig, ax = plot(4.6, 3.6)
+ax.plot([0, 3], [0, 0], color="black", lw=2.2)
+ax.plot([3, 3], [0, -3], color="black", lw=2.2)
+ax.plot([0, 3], [0, -3], color="black", lw=1.6, ls="--")
+ax.text(1.5, 0.18, "$h_{ie}$ = 3 kΩ", ha="center", fontsize=14)
+ax.text(3.15, -1.5, "$1/\\omega C_1$ = 3 kΩ", va="center", fontsize=14)
+ax.text(0.6, -2.0, "$|Z| = \\sqrt{2}\\,h_{ie}$", ha="center", fontsize=14)
+ax.text(0.55, -0.28, "45°", fontsize=13)
+ax.set_xlim(-0.3, 5.2)
+ax.set_ylim(-3.4, 0.7)
+ax.set_aspect("equal")
+ax.axis("off")
+save(fig)
