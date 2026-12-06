@@ -146,6 +146,47 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
+/* わかったを隠す。押すたびに入り切りする */
+.chip-toggle { border-style: dashed; }
+.chip-toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; border-style: solid; }
+.side-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  border-radius: 999px;
+  font-size: 15px;
+  color: var(--sub);
+}
+.side-toggle:hover { background: var(--chip); }
+.switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--line);
+  transition: background 0.15s;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  transition: transform 0.15s;
+}
+.side-toggle[aria-pressed="true"] { color: var(--fg); }
+.side-toggle[aria-pressed="true"] .switch { background: var(--accent); }
+.side-toggle[aria-pressed="true"] .switch::after { transform: translateX(16px); }
+
 /* ---------------------------------------------------------------- カード */
 
 .card {
@@ -298,6 +339,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--sub);
 }
 .fav[aria-pressed="true"] { color: var(--star); }
+.known[aria-pressed="true"] { color: #00ba7c; }
+.known svg { display: block; margin: auto; }
+.is-known .meta::after { content: "わかった"; margin-left: auto; font-size: 12px; color: #00ba7c; }
 
 .when-open { display: none; }
 .is-open .when-open { display: inline; }

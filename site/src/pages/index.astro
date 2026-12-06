@@ -43,7 +43,9 @@ const tabs = [
               </button>
             ))}
             <button class="side-item" data-filter="fav" aria-pressed="false"><span class="side-icon">★</span>お気に入り</button>
+            <button class="side-item" data-filter="known" aria-pressed="false"><span class="side-icon">✓</span>わかった</button>
           </nav>
+          <button class="side-toggle" data-setting="hide-known" aria-pressed="false">わかったを隠す<span class="switch" aria-hidden="true"></span></button>
           <p class="side-head">分野</p>
           <nav class="side-fields">
             <button class="side-field" data-filter="all" aria-pressed="true">すべての分野</button>
@@ -69,7 +71,9 @@ const tabs = [
           </nav>
           <nav class="chips" id="chips" aria-label="絞り込み">
             <button class="chip" data-filter="all" aria-pressed="true">すべての分野</button>
+            <button class="chip chip-toggle" data-setting="hide-known" aria-pressed="false">わかったを隠す</button>
             <button class="chip" data-filter="fav" aria-pressed="false">★ お気に入り</button>
+            <button class="chip" data-filter="known" aria-pressed="false">✓ わかった</button>
             {fields.map((f) => (
               <button class="chip" data-filter={f} aria-pressed="false">{f}</button>
             ))}

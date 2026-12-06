@@ -48,6 +48,9 @@ function saveSet(key: string, s: Set<string>) {
 }
 const read = loadSet('denken.read');
 const fav = loadSet('denken.fav');
+// わかった問題。フィードの最後に回し、設定で隠せる
+const known = loadSet('denken.known');
+let hideKnown = localStorage.getItem('denken.hideKnown') === '1';
 
 function markRead(id: string) {
   if (read.has(id)) return;
@@ -82,8 +85,29 @@ function shuffle<T>(a: T[]): T[] {
   return a;
 }
 
+function toggleKnown(id: string) {
+  if (known.has(id)) known.delete(id);
+  else known.add(id);
+  saveSet('denken.known', known);
+  if (known.has(id)) markRead(id);
+  document.querySelectorAll<HTMLElement>(`[data-id="${CSS.escape(id)}"]`).forEach((el) => {
+    el.classList.toggle('is-known', known.has(id));
+    el.querySelector('[data-act="known"]')?.setAttribute('aria-pressed', String(known.has(id)));
+  });
+  updateCount();
+}
+
+function setHideKnown(on: boolean) {
+  hideKnown = on;
+  localStorage.setItem('denken.hideKnown', on ? '1' : '0');
+  document.querySelectorAll('[data-setting="hide-known"]').forEach((b) => b.setAttribute('aria-pressed', String(on)));
+}
+
 function matches(i: Item): boolean {
   if (type !== 'all' && i.type !== type) return false;
+  // 「わかった」の一覧を見ているときは、隠す設定に関係なく出す
+  if (filter === 'known') return known.has(i.id);
+  if (hideKnown && known.has(i.id)) return false;
   if (filter === 'all') return true;
   if (filter === 'fav') return fav.has(i.id);
   return i.field === filter;
@@ -92,7 +116,12 @@ function matches(i: Item): boolean {
 function rebuild() {
   stopSpeech();
   const pool = items.filter(matches);
-  order = [...shuffle(pool.filter((i) => !read.has(i.id))), ...shuffle(pool.filter((i) => read.has(i.id)))];
+  const fresh = pool.filter((i) => !known.has(i.id));
+  order = [
+    ...shuffle(fresh.filter((i) => !read.has(i.id))),
+    ...shuffle(fresh.filter((i) => read.has(i.id))),
+    ...shuffle(pool.filter((i) => known.has(i.id))),
+  ];
   cursor = 0;
   $feed.replaceChildren();
   $end.hidden = true;
@@ -115,12 +144,14 @@ function more() {
 
 function updateCount() {
   const pool = items.filter(matches);
-  const unread = pool.filter((i) => !read.has(i.id)).length;
+  const unread = pool.filter((i) => !read.has(i.id) && !known.has(i.id)).length;
   $count.textContent = `未読 ${unread} / ${pool.length}`;
 }
 
 // ---------------------------------------------------------------- カード
 
+const CHECK =
+  '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const SPEAKER =
   '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
@@ -128,7 +159,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
 function cardElement(item: Item, expanded: boolean): HTMLElement {
   const el = document.createElement('article');
-  el.className = `card card-${item.type}${read.has(item.id) ? ' is-read' : ''}${expanded ? ' is-open' : ''}${isCurrent(item.id) ? ' is-speaking' : ''}`;
+  el.className = `card card-${item.type}${read.has(item.id) ? ' is-read' : ''}${expanded ? ' is-open' : ''}${isCurrent(item.id) ? ' is-speaking' : ''}${known.has(item.id) ? ' is-known' : ''}`;
   el.dataset.id = item.id;
   el.innerHTML = item.type === 'q' ? questionHtml(item) : columnHtml(item);
   return el;
@@ -139,7 +170,7 @@ function actions(item: Item, primary: string): string {
   const speak = speechSupported
     ? `<button class="btn-icon speak" data-act="speak" aria-label="読み上げ">${SPEAKER}</button>`
     : '';
-  return `<footer class="actions">${primary}<span class="act-icons">${speak}<button class="btn-icon fav" data-act="fav" aria-pressed="${on}" aria-label="お気に入り">${on ? '★' : '☆'}</button></span></footer>`;
+  return `<footer class="actions">${primary}<span class="act-icons"><button class="btn-icon known" data-act="known" aria-pressed="${known.has(item.id)}" aria-label="わかった">${CHECK}</button>${speak}<button class="btn-icon fav" data-act="fav" aria-pressed="${on}" aria-label="お気に入り">${on ? '★' : '☆'}</button></span></footer>`;
 }
 
 function questionHtml(q: QuestionItem): string {
@@ -362,6 +393,13 @@ document.addEventListener('click', (ev) => {
     return;
   }
 
+  const setting = t.closest<HTMLElement>('[data-setting]')?.dataset.setting;
+  if (setting === 'hide-known') {
+    setHideKnown(!hideKnown);
+    window.scrollTo({ top: 0 });
+    return rebuild();
+  }
+
   const act = t.closest<HTMLElement>('[data-act]')?.dataset.act;
   const card = t.closest<HTMLElement>('.card');
   if (act === 'zoom') {
@@ -377,6 +415,7 @@ document.addEventListener('click', (ev) => {
   if (!card) return;
   const id = card.dataset.id!;
   if (act === 'fav') return toggleFav(id);
+  if (act === 'known') return toggleKnown(id);
   if (act === 'speak') {
     if (isCurrent(id)) return toggleSpeech();
     return startSpeech(speakable(byId.get(id)!));
@@ -413,6 +452,7 @@ function reveal(id: string) {
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+setHideKnown(hideKnown);
 initPlayer({ next: nextItem, reveal, done: markRead });
 
 rebuild();
