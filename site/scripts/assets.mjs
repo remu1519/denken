@@ -4,10 +4,14 @@ import { mkdir, readdir, stat, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const contentDir = path.resolve(process.env.CONTENT_DIR ?? '../content');
+import { fileURLToPath } from 'node:url';
+
+// パスは実行した場所ではなく site/ を基準にする
+const siteDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const contentDir = path.resolve(siteDir, process.env.CONTENT_DIR ?? '../content');
 const srcDir = path.join(contentDir, 'assets');
-const outDir = path.resolve('public/assets');
-const manifestPath = path.resolve('src/generated/images.json');
+const outDir = path.join(siteDir, 'public/assets');
+const manifestPath = path.join(siteDir, 'src/generated/images.json');
 
 await mkdir(outDir, { recursive: true });
 await mkdir(path.dirname(manifestPath), { recursive: true });

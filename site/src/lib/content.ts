@@ -38,6 +38,7 @@ export type ColumnItem = {
 
 export type Item = QuestionItem | ColumnItem;
 
+// astro.config.mjs が site/ を基準にした絶対パスへ直して渡す
 const contentDir = path.resolve(process.env.CONTENT_DIR ?? '../content');
 
 const md = unified()
@@ -126,6 +127,14 @@ export function loadItems(): Item[] {
         .filter((r) => withExplanation.has(r))
         .map((r) => ({ id: r, label: questionLabel(questions.get(r)!) })),
     });
+  }
+  const nq = items.filter((i) => i.type === 'q').length;
+  console.log(`content: ${contentDir} から 解説 ${nq} 件 / コラム ${items.length - nq} 本`);
+  if (items.length === 0 && !process.env.ALLOW_EMPTY) {
+    throw new Error(
+      `${contentDir} に表示できる解説がない。content/explanations と content/questions がこのリポジトリにあるか、` +
+        'ビルドしているブランチとコミットが正しいかを確かめる。空のまま出すときは ALLOW_EMPTY=1',
+    );
   }
   return items;
 }
