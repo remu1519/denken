@@ -9,7 +9,11 @@
 make setup
 ```
 
-Python 3.11 以上、Node.js 20 以上、生成に Claude Code の `claude` コマンドが要る。
+Python 3.11 以上、Node.js 20 以上、生成に Claude Code の `claude` コマンドが要る。平成の古い年度のようなスキャン画像だけの PDF を読むには、日本語データ付きの tesseract も要る。
+
+```bash
+sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn
+```
 
 ## 使い方
 

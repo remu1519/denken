@@ -48,6 +48,8 @@ columns: [c-energy-half]
 
 ## コラムファイルの型
 
+title は平文で書き、`$` や `_` を使わない。タイトルは数式として描画されない。
+
 ID は `c-` に英小文字とハイフンで題材を表す。例 `c-energy-half`、`c-series-cap-parallel-r`。
 
 ```markdown
