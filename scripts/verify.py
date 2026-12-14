@@ -21,6 +21,8 @@ SHORT_MAX = 40
 GIST_MAX = 130
 POST_MAX = 200
 POSTS_RANGE = (2, 7)
+BASIC_POST_MAX = 240
+BASIC_POSTS_RANGE = (4, 9)
 FM_RE = re.compile(r"^---\n(.*?)\n---\n?(.*)$", re.S)
 
 
@@ -137,6 +139,9 @@ def check_explanation(path: Path, questions: dict[str, dict], columns: set[str])
     for c in meta.get("columns") or []:
         if c not in columns:
             issues.append(f"参照先のコラムがない: {c}")
+    for b in meta.get("basics") or []:
+        if not (cdir / "basics" / f"{b}.md").exists():
+            issues.append(f"参照先の入門がない: {b}")
     return issues
 
 
@@ -161,6 +166,36 @@ def check_column(path: Path, questions: dict[str, dict]) -> list[str]:
     for r in meta.get("related") or []:
         if r not in questions:
             issues.append(f"関連問題がない: {r}")
+    return issues
+
+
+def check_basic(path: Path, questions: dict[str, dict], columns: set[str]) -> list[str]:
+    meta, body = read_md(path)
+    issues: list[str] = []
+    if meta.get("id") != path.stem:
+        issues.append(f"id がファイル名と違う: {meta.get('id')}")
+    title = str(meta.get("title") or "")
+    if not title:
+        issues.append("title が空")
+    elif "$" in title:
+        issues.append("title に数式がある")
+    if meta.get("field") not in FIELDS:
+        issues.append(f"分野タグが一覧にない: {meta.get('field')}")
+    posts = [p for p in re.split(r"^---\s*$", body, flags=re.M) if p.strip()]
+    lo, hi = BASIC_POSTS_RANGE
+    if not lo <= len(posts) <= hi:
+        issues.append(f"投稿数が {len(posts)}。{lo}〜{hi} にする")
+    for i, p in enumerate(posts, 1):
+        n = visible_len(p)
+        if n > BASIC_POST_MAX:
+            issues.append(f"{i}投稿目が長い: {n} 字")
+        issues += [f"{i}投稿目: {x}" for x in math_issues(p) + figure_issues(p, path.parent.parent)]
+    for r in meta.get("related") or []:
+        if r not in questions:
+            issues.append(f"関連問題がない: {r}")
+    for c in meta.get("columns") or []:
+        if c not in columns:
+            issues.append(f"参照先のコラムがない: {c}")
     return issues
 
 
@@ -215,6 +250,15 @@ def main() -> int:
             issues = [f"読めない: {e}"]
         if issues:
             report.append(f"[コラム] {p.stem}")
+            report += [f"  - {x}" for x in issues]
+
+    for p in sorted((cdir / "basics").glob("*.md")):
+        try:
+            issues = check_basic(p, questions, columns)
+        except Exception as e:  # noqa: BLE001
+            issues = [f"読めない: {e}"]
+        if issues:
+            report.append(f"[入門] {p.stem}")
             report += [f"  - {x}" for x in issues]
 
     missing = [q for q in questions if not (cdir / "explanations" / f"{q}.md").exists()]

@@ -27,6 +27,7 @@ export type QuestionItem = {
   answer: string;
   review: boolean;
   columns: { id: string; title: string }[];
+  basics: { id: string; title: string }[];
   speech: string;
 };
 
@@ -40,7 +41,23 @@ export type ColumnItem = {
   speech: string;
 };
 
-export type Item = QuestionItem | ColumnItem;
+export type BasicItem = {
+  type: 'b';
+  id: string;
+  field: string;
+  title: string;
+  no: number;
+  of: number;
+  posts: string[];
+  related: { id: string; label: string }[];
+  columns: { id: string; title: string }[];
+  speech: string;
+};
+
+export type Item = QuestionItem | ColumnItem | BasicItem;
+
+// 入門シリーズは積み上げやすい順に分野を並べる。分野の中は ID の番号順
+const BASIC_FIELD_ORDER = ['直流回路', '静電気', '電磁気', '交流回路', '三相交流', '過渡現象', '電気計測', '電子理論'];
 
 // astro.config.mjs が site/ を基準にした絶対パスへ直して渡す
 const contentDir = path.resolve(process.env.CONTENT_DIR ?? '../content');
@@ -74,6 +91,13 @@ function load(dir: string): { id: string; data: Record<string, any>; body: strin
     });
 }
 
+function splitPosts(body: string): string[] {
+  return body
+    .split(/^---\s*$/m)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
 function formatAnswer(a: unknown): string {
   if (a && typeof a === 'object') {
     return Object.entries(a as Record<string, unknown>)
@@ -102,6 +126,7 @@ export function loadItems(): Item[] {
   const questions = new Map(load('questions').map((q) => [q.id, q.data]));
   const columnsRaw = load('columns');
   const columnTitles = new Map(columnsRaw.map((c) => [c.id, String(c.data.title ?? c.id)]));
+  const basicTitles = new Map(load('basics').map((b) => [b.id, String(b.data.title ?? b.id)]));
   const items: Item[] = [];
 
   for (const e of load('explanations')) {
@@ -126,6 +151,9 @@ export function loadItems(): Item[] {
       columns: ((e.data.columns ?? []) as string[])
         .filter((c) => columnTitles.has(c))
         .map((c) => ({ id: c, title: columnTitles.get(c)! })),
+      basics: ((e.data.basics ?? []) as string[])
+        .filter((b) => basicTitles.has(b))
+        .map((b) => ({ id: b, title: basicTitles.get(b)! })),
       speech: [
         `${spokenLabel(q)}。${e.data.field ?? q.field ?? ''}。`,
         String(e.data.gist ?? ''),
@@ -138,10 +166,7 @@ export function loadItems(): Item[] {
 
   const withExplanation = new Set(items.map((i) => i.id));
   for (const c of columnsRaw) {
-    const sources = c.body
-      .split(/^---\s*$/m)
-      .map((p) => p.trim())
-      .filter(Boolean);
+    const sources = splitPosts(c.body);
     const posts = sources.map(render);
     items.push({
       type: 'c',
@@ -155,8 +180,39 @@ export function loadItems(): Item[] {
       speech: [`コラム。${c.data.title ?? ''}。`, ...sources.map(markdownToSpeech)].join('\n'),
     });
   }
+  const basicsRaw = load('basics').sort(
+    (a, b) =>
+      BASIC_FIELD_ORDER.indexOf(String(a.data.field)) - BASIC_FIELD_ORDER.indexOf(String(b.data.field)) ||
+      a.id.localeCompare(b.id),
+  );
+  const perField = new Map<string, number>();
+  for (const b of basicsRaw) perField.set(String(b.data.field), (perField.get(String(b.data.field)) ?? 0) + 1);
+  const seen = new Map<string, number>();
+  for (const b of basicsRaw) {
+    const field = String(b.data.field ?? '');
+    seen.set(field, (seen.get(field) ?? 0) + 1);
+    const sources = splitPosts(b.body);
+    items.push({
+      type: 'b',
+      id: b.id,
+      field,
+      title: String(b.data.title ?? b.id),
+      no: seen.get(field)!,
+      of: perField.get(field)!,
+      posts: sources.map(render),
+      related: ((b.data.related ?? []) as string[])
+        .filter((r) => withExplanation.has(r))
+        .map((r) => ({ id: r, label: questionLabel(questions.get(r)!) })),
+      columns: ((b.data.columns ?? []) as string[])
+        .filter((c) => columnTitles.has(c))
+        .map((c) => ({ id: c, title: columnTitles.get(c)! })),
+      speech: [`入門、${field}、第${seen.get(field)}回。${b.data.title ?? ''}。`, ...sources.map(markdownToSpeech)].join('\n'),
+    });
+  }
+
   const nq = items.filter((i) => i.type === 'q').length;
-  console.log(`content: ${contentDir} から 解説 ${nq} 件 / コラム ${items.length - nq} 本`);
+  const nc = items.filter((i) => i.type === 'c').length;
+  console.log(`content: ${contentDir} から 解説 ${nq} 件 / コラム ${nc} 本 / 入門 ${items.length - nq - nc} 回`);
   if (items.length === 0 && !process.env.ALLOW_EMPTY) {
     throw new Error(
       `${contentDir} に表示できる解説がない。content/explanations と content/questions がこのリポジトリにあるか、` +

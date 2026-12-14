@@ -1,0 +1,22 @@
+import numpy as np
+from figlib import plot, save
+
+fig, ax = plot(5.4, 3.4)
+t = np.linspace(0, 5, 300)
+ax.plot(t, 1 - np.exp(-t), color="black", lw=2)
+ax.plot([0, 1], [0, 1], color="black", lw=1.2, ls="--")
+ax.axhline(1, color="black", lw=0.8, ls=":")
+ax.plot([1, 1], [0, 0.632], color="black", lw=0.8, ls=":")
+ax.plot([0, 1], [0.632, 0.632], color="black", lw=0.8, ls=":")
+ax.plot([1], [0.632], "o", color="black", ms=5)
+ax.text(1.12, 0.54, "約 63 %", fontsize=13)
+ax.text(1.1, 1.05, "最初の傾きのまま進むと τ で E", fontsize=12)
+ax.text(3.0, 0.86, "$v_C$", fontsize=15)
+ax.set_xlim(0, 5)
+ax.set_ylim(0, 1.18)
+ax.set_xticks([0, 1, 2, 3, 4, 5])
+ax.set_xticklabels(["0", "τ", "2τ", "3τ", "4τ", "5τ"])
+ax.set_yticks([0, 0.632, 1])
+ax.set_yticklabels(["0", "0.63E", "E"])
+ax.set_xlabel("時間 t")
+save(fig)

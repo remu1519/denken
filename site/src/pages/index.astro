@@ -8,6 +8,7 @@ const present = new Set(items.map((i) => i.field));
 const fields = FIELDS.filter((f) => present.has(f));
 const tabs = [
   { type: 'all', label: 'すべて', icon: '≡' },
+  { type: 'b', label: '入門', icon: '初' },
   { type: 'q', label: '過去問', icon: '問' },
   { type: 'c', label: 'コラム', icon: '読' },
 ];

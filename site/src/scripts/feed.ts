@@ -7,6 +7,7 @@ type QuestionItem = {
   image: { src: string; w: number; h: number } | null;
   formula: string; hook: string; gist: string[]; body: string; answer: string; review: boolean;
   columns: { id: string; title: string }[];
+  basics: { id: string; title: string }[];
   speech: string;
 };
 type ColumnItem = {
@@ -14,7 +15,12 @@ type ColumnItem = {
   related: { id: string; label: string }[];
   speech: string;
 };
-type Item = QuestionItem | ColumnItem;
+type BasicItem = {
+  type: 'b'; id: string; field: string; title: string; no: number; of: number; posts: string[];
+  related: { id: string; label: string }[]; columns: { id: string; title: string }[];
+  speech: string;
+};
+type Item = QuestionItem | ColumnItem | BasicItem;
 
 const BATCH = 12;
 const READ_DELAY_MS = 1500;
@@ -72,7 +78,7 @@ function toggleFav(id: string) {
 
 // ---------------------------------------------------------------- 並び
 
-let type: 'all' | 'q' | 'c' = 'all';
+let type: 'all' | 'q' | 'c' | 'b' = 'all';
 let filter = 'all';
 let order: Item[] = [];
 let cursor = 0;
@@ -104,7 +110,8 @@ function setHideKnown(on: boolean) {
 }
 
 function matches(i: Item): boolean {
-  if (type !== 'all' && i.type !== type) return false;
+  // 入門は順番に読むものなので、「すべて」のランダムな流れには混ぜない
+  if (type === 'all' ? i.type === 'b' : i.type !== type) return false;
   // 「わかった」の一覧を見ているときは、隠す設定に関係なく出す
   if (filter === 'known') return known.has(i.id);
   if (hideKnown && known.has(i.id)) return false;
@@ -117,7 +124,9 @@ function rebuild() {
   stopSpeech();
   const pool = items.filter(matches);
   const fresh = pool.filter((i) => !known.has(i.id));
-  order = [
+  // 入門は目次の順のまま。わかった回だけ最後に回す
+  if (type === 'b') order = [...fresh, ...pool.filter((i) => known.has(i.id))];
+  else order = [
     ...shuffle(fresh.filter((i) => !read.has(i.id))),
     ...shuffle(fresh.filter((i) => read.has(i.id))),
     ...shuffle(pool.filter((i) => known.has(i.id))),
@@ -127,6 +136,17 @@ function rebuild() {
   $end.hidden = true;
   updateCount();
   more();
+  if (type === 'b') resumeBasics();
+}
+
+// 入門を開いたら、まだ読んでいない最初の回までそのまま進める
+function resumeBasics() {
+  const i = order.findIndex((x) => !read.has(x.id));
+  if (i <= 0) return;
+  while (i >= cursor && cursor < order.length) more();
+  requestAnimationFrame(() =>
+    $feed.querySelector<HTMLElement>(`[data-id="${CSS.escape(order[i].id)}"]`)?.scrollIntoView({ block: 'start' }),
+  );
 }
 
 function more() {
@@ -161,7 +181,7 @@ function cardElement(item: Item, expanded: boolean): HTMLElement {
   const el = document.createElement('article');
   el.className = `card card-${item.type}${read.has(item.id) ? ' is-read' : ''}${expanded ? ' is-open' : ''}${isCurrent(item.id) ? ' is-speaking' : ''}${known.has(item.id) ? ' is-known' : ''}`;
   el.dataset.id = item.id;
-  el.innerHTML = item.type === 'q' ? questionHtml(item) : columnHtml(item);
+  el.innerHTML = item.type === 'q' ? questionHtml(item) : item.type === 'b' ? basicHtml(item, expanded) : columnHtml(item);
   return el;
 }
 
@@ -176,6 +196,9 @@ function actions(item: Item, primary: string): string {
 function questionHtml(q: QuestionItem): string {
   const img = q.image
     ? `<img class="qimg" data-act="zoom" src="${esc(q.image.src)}" width="${q.image.w}" height="${q.image.h}" loading="lazy" decoding="async" alt="${esc(q.label)} の問題">`
+    : '';
+  const pre = q.basics.length
+    ? `<p class="links">前提の入門 ${q.basics.map((b) => `<a href="#/b/${esc(b.id)}">${esc(b.title)}</a>`).join(' ')}</p>`
     : '';
   const cols = q.columns.length
     ? `<p class="links">関連コラム ${q.columns.map((c) => `<a href="#/c/${esc(c.id)}">${esc(c.title)}</a>`).join(' ')}</p>`
@@ -192,6 +215,7 @@ function questionHtml(q: QuestionItem): string {
       <div class="prose">${q.body}</div>
       <p class="answer">答え <strong>${esc(q.answer)}</strong></p>
       ${cols}
+      ${pre}
     </div>
     ${actions(q, '<button class="btn" data-act="toggle"><span class="when-closed">解き方と答え</span><span class="when-open">閉じる</span></button>')}`;
 }
@@ -213,6 +237,38 @@ function columnHtml(c: ColumnItem): string {
     <ol class="thread">${posts}</ol>
     <div class="more">${rel}</div>
     ${actions(c, button)}`;
+}
+
+const basics = items.filter((i): i is BasicItem => i.type === 'b');
+
+function threadHtml(posts: string[]): string {
+  return posts
+    .map((p, i) => `<li class="post${i >= COLUMN_PREVIEW ? ' extra' : ''}"><div class="prose">${p}</div><span class="pno">${i + 1}/${posts.length}</span></li>`)
+    .join('');
+}
+
+function basicHtml(b: BasicItem, expanded: boolean): string {
+  const rel = b.related.length
+    ? `<p class="links">この知識で解ける過去問 ${b.related.map((r) => `<a href="#/q/${esc(r.id)}">${esc(r.label)}</a>`).join(' ')}</p>`
+    : '';
+  const cols = b.columns.length
+    ? `<p class="links">もっと深く ${b.columns.map((c) => `<a href="#/c/${esc(c.id)}">${esc(c.title)}</a>`).join(' ')}</p>`
+    : '';
+  // 1件だけ開いているときは、次の回へ進めるようにする
+  const k = basics.findIndex((x) => x.id === b.id);
+  const next = expanded && basics[k + 1]
+    ? `<p class="links next">次の回 <a href="#/b/${esc(basics[k + 1].id)}">${esc(basics[k + 1].title)}</a></p>`
+    : '';
+  const button =
+    b.posts.length > COLUMN_PREVIEW
+      ? `<button class="btn" data-act="toggle"><span class="when-closed">続きを読む（全${b.posts.length}件）</span><span class="when-open">閉じる</span></button>`
+      : '<span></span>';
+  return `
+    <header class="meta"><span class="tag">${esc(b.field)}</span><a class="label" href="#/b/${esc(b.id)}">入門 ${b.no}/${b.of}</a></header>
+    <h2 class="ctitle">${esc(b.title)}</h2>
+    <ol class="thread">${threadHtml(b.posts)}</ol>
+    <div class="more">${rel}${cols}${next}</div>
+    ${actions(b, button)}`;
 }
 
 // ---------------------------------------------------------------- 既読判定
@@ -247,7 +303,7 @@ new IntersectionObserver(
 let sheetDepth = 0;
 
 function route() {
-  const m = location.hash.match(/^#\/([qc])\/(.+)$/);
+  const m = location.hash.match(/^#\/([qcb])\/(.+)$/);
   const item = m ? byId.get(decodeURIComponent(m[2])) : undefined;
   if (!item) {
     sheetDepth = 0;
