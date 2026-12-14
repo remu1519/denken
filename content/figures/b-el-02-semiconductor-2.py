@@ -8,7 +8,7 @@ ax.set_xlim(-1.8, 7.4)
 ax.set_ylim(-1.4, 4.2)
 
 N = 6
-rows = [(3.0, 4, "はじめ"), (1.6, 3, "1人移る"), (0.2, 2, "もう1人移る")]
+rows = [(3.0, 4, "はじめ"), (1.6, 3, "1個移る"), (0.2, 2, "もう1個移る")]
 for y, empty, label in rows:
     ax.text(-0.6, y, label, ha="right", va="center", fontsize=12)
     for k in range(N):

@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-14T01:26:46.989067</dc:date>
+    <dc:date>2026-12-14T01:43:44.367774</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -150,7 +150,7 @@ L 114.577384 88.046504
 L 115.223102 93.82189 
 L 115.467103 95.598932 
 L 115.467103 95.598932 
-" clip-path="url(#p3e00eefe39)" style="fill: none; stroke: #000000; stroke-width: 1.2"/>
+" clip-path="url(#p1af0b656a6)" style="fill: none; stroke: #000000; stroke-width: 1.2"/>
     <path d="M 122.244089 133.361068 
 L 123.45591 138.247933 
 L 124.799195 142.765257 
@@ -232,7 +232,7 @@ L 124.49281 87.157983
 L 123.218868 91.600588 
 L 122.244089 95.598932 
 L 122.244089 95.598932 
-" clip-path="url(#p3e00eefe39)" style="fill: none; stroke: #000000; stroke-width: 1.2"/>
+" clip-path="url(#p1af0b656a6)" style="fill: none; stroke: #000000; stroke-width: 1.2"/>
     <path d="M 130.681173 133.361068 
 L 133.056911 136.470891 
 L 135.303242 139.136454 
@@ -290,7 +290,7 @@ L 134.912587 90.267806
 L 132.354058 93.377629 
 L 130.681173 95.598932 
 L 130.681173 95.598932 
-" clip-path="url(#p3e00eefe39)" style="fill: none; stroke: #000000; stroke-width: 1.2"/>
+" clip-path="url(#p1af0b656a6)" style="fill: none; stroke: #000000; stroke-width: 1.2"/>
    </g>
    <g id="patch_2">
     <path d="M 159.943399 12.966491 
@@ -358,7 +358,7 @@ L 163.2672 133.10784
 L 163.2672 95.85216 
 L 103.392 95.85216 
 z
-" clip-path="url(#p3e00eefe39)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.8; stroke-linejoin: miter"/>
+" clip-path="url(#p1af0b656a6)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 163.2672 133.10784 
@@ -366,7 +366,7 @@ L 223.1424 133.10784
 L 223.1424 95.85216 
 L 163.2672 95.85216 
 z
-" clip-path="url(#p3e00eefe39)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.8; stroke-linejoin: miter"/>
+" clip-path="url(#p1af0b656a6)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.8; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- N極から出る -->
@@ -1359,7 +1359,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p3e00eefe39">
+  <clipPath id="p1af0b656a6">
    <rect x="3.6" y="3.6" width="319.3344" height="243.936"/>
   </clipPath>
  </defs>

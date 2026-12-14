@@ -8,7 +8,9 @@ ax.axis("off")
 # 紙面を貫く電流（手前向き：丸に点）
 ax.add_patch(mp.Circle((0, 0), 0.28, fc="white", ec="black", lw=1.8, zorder=3))
 ax.add_patch(mp.Circle((0, 0), 0.07, fc="black", ec="black", zorder=4))
-ax.text(-0.35, -0.35, "電流 $I$\n手前へ", ha="right", va="top", fontsize=12)
+ax.annotate("電流 $I$ は\n紙面の手前へ", xy=(0.2, -0.2), xytext=(2.2, -1.3),
+            fontsize=12, va="center",
+            arrowprops=dict(arrowstyle="-", color="black", lw=0.8))
 
 for r in (1.1, 1.9):
     ax.add_patch(mp.Circle((0, 0), r, fill=False, ec="black", lw=1.3))

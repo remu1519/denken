@@ -1,0 +1,16 @@
+from figlib import plot, save
+
+fig, ax = plot(5.0, 3.4)
+ax.plot([0, 4], [0, 4], color="black", lw=2.0)
+ax.plot([0, 4], [0, 2], color="black", lw=1.6, ls="--")
+ax.set_xlim(0, 4.6)
+ax.set_ylim(0, 4.4)
+ax.set_xticks([1, 2, 3, 4])
+ax.set_xticklabels(["1", "2", "3", "4"], fontsize=13)
+ax.set_yticks([1, 2, 3, 4])
+ax.set_yticklabels(["1", "2", "3", "4"], fontsize=13)
+ax.text(3.1, 3.55, "容量 $1$ [F]", fontsize=14, ha="right", va="bottom")
+ax.text(3.0, 1.2, "容量 $0.5$ [F]", fontsize=14, ha="left", va="top")
+ax.set_xlabel("電圧 $V$ [V]", fontsize=13)
+ax.set_ylabel("電荷 $Q$ [C]", fontsize=13)
+save(fig)

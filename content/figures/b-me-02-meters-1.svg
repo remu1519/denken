@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-14T01:27:07.724010</dc:date>
+    <dc:date>2026-12-14T01:44:04.322301</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -157,17 +157,17 @@ L 307.465263 88.101884
 L 312.164211 80.493658 
 L 316.08 73.964074 
 L 316.08 73.964074 
-" clip-path="url(#pcb1b0d8a98)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p68f6377193)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="line2d_2">
     <path d="M 3.6 73.964074 
 L 316.08 73.964074 
-" clip-path="url(#pcb1b0d8a98)" style="fill: none; stroke: #000000; stroke-linecap: square"/>
+" clip-path="url(#p68f6377193)" style="fill: none; stroke: #000000; stroke-linecap: square"/>
    </g>
    <g id="line2d_3">
     <path d="M 3.6 73.964074 
 L 316.08 73.964074 
-" clip-path="url(#pcb1b0d8a98)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.6"/>
+" clip-path="url(#p68f6377193)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.6"/>
    </g>
    <g id="text_1">
     <!-- 平均 0 -->
@@ -769,17 +769,17 @@ L 312.947368 224.239335
 L 314.513684 224.731664 
 L 316.08 224.896645 
 L 316.08 224.896645 
-" clip-path="url(#pd32c2c4db6)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd03ba639db)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="line2d_5">
     <path d="M 3.6 224.896645 
 L 316.08 224.896645 
-" clip-path="url(#pd32c2c4db6)" style="fill: none; stroke: #000000; stroke-linecap: square"/>
+" clip-path="url(#pd03ba639db)" style="fill: none; stroke: #000000; stroke-linecap: square"/>
    </g>
    <g id="line2d_6">
     <path d="M 3.6 204.078359 
 L 316.08 204.078359 
-" clip-path="url(#pd32c2c4db6)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.6"/>
+" clip-path="url(#pd03ba639db)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.6"/>
    </g>
    <g id="text_3">
     <!-- 平均はプラス -->
@@ -1215,10 +1215,10 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pcb1b0d8a98">
+  <clipPath id="p68f6377193">
    <rect x="3.6" y="21.918359" width="312.48" height="104.091429"/>
   </clipPath>
-  <clipPath id="pd32c2c4db6">
+  <clipPath id="pd03ba639db">
    <rect x="3.6" y="172.850931" width="312.48" height="104.091429"/>
   </clipPath>
  </defs>
